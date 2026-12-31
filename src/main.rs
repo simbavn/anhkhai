@@ -614,15 +614,44 @@ mod kvm {
             if unsafe { ffi::ioctl(vm_fd, KVM_CREATE_PIT2, pit_config.as_ptr()) } < 0 {
                 return Err(io::Error::last_os_error());
             }
+            // Split RAM around the MMIO hole (0xE0000000..4 GiB): a
+            // single 0..4 GiB region shadows the in-kernel IOAPIC/LAPIC
+            // MMIO, so the kernel read IOAPIC version 0 / GSI 0-0 and
+            // every PCI INT A had no IRQ (virtio-pci probe -5).
+            let hole_start = 0xE000_0000u64;
+            let hole_end = 0x1_0000_0000u64;
+            let mem_len_u = mem_len as u64;
+            let low_len = mem_len_u.min(hole_start);
             let region = MemoryRegion {
                 slot: 0,
                 flags: 0,
                 guest_phys_addr: 0,
-                memory_size: mem_len as u64,
+                memory_size: low_len,
                 userspace_addr: mem_ptr as u64,
             };
             if unsafe { ffi::ioctl(vm_fd, KVM_SET_USER_MEMORY_REGION, &region as *const _) } < 0 {
                 return Err(io::Error::last_os_error());
+            }
+            if mem_len_u > hole_start {
+                // RAM above the hole lives at guest phys 4 GiB+.
+                let high_len = mem_len_u - hole_start;
+                let region = MemoryRegion {
+                    slot: 1,
+                    flags: 0,
+                    guest_phys_addr: hole_end,
+                    memory_size: high_len,
+                    userspace_addr: mem_ptr as u64 + hole_start,
+                };
+                if unsafe {
+                    ffi::ioctl(vm_fd, KVM_SET_USER_MEMORY_REGION, &region as *const _)
+                } < 0
+                {
+                    return Err(io::Error::last_os_error());
+                }
+                eprintln!(
+                    "[kvm] RAM split: 0..{low_len:#x} + {hole_end:#x}..{:#x}, MMIO hole unmapped",
+                    hole_end + high_len
+                );
             }
             let vcpu_fd = unsafe { ffi::ioctl(vm_fd, KVM_CREATE_VCPU, 0) };
             if vcpu_fd < 0 {

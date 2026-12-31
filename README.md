@@ -512,3 +512,11 @@ Sửa: nạp kernel tại pref_address (ranchu 0x1000000), e820 chừa lỗ
 MMIO 0xE0000000..4GiB, đặt CPUID host-supported cho vCPU, zero regs,
 flush serial ngay, heartbeat 10s đếm exit + log 20 IO đầu tiên,
 cmdline earlyprintk=serial,0x3f8,115200 loglevel=8 nokaslr.
+
+### Sửa IOAPIC bị RAM che (v0.15)
+
+Log Actions v0.14: kernel + Android init chạy ~42s, dừng vì
+`IOAPIC version 0, GSI 0-0`, PCI INT A không IRQ, virtio-pci probe
+-5, init không thấy metadata/super/vbmeta. Nguyên nhân: vùng RAM
+KVM 0..4GiB che MMIO IOAPIC/LAPIC. Sửa: tách RAM 0..0xE0000000 và
+4GiB.. , lỗ MMIO không map để irqchip trong kernel trả lời.

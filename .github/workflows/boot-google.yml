@@ -11,7 +11,7 @@ on:
       - "scripts/**"
       - ".github/workflows/boot-google.yml"
 permissions:
-  contents: write
+  contents: read
 jobs:
   boot:
     runs-on: ubuntu-24.04
@@ -48,21 +48,6 @@ jobs:
       - name: Boot attempt (serial log captured, 10 min cap)
         run: |
           timeout 600 scripts/run-google.sh || echo "boot exited/timeout: $?"
-      - name: Show boot log
-        if: always()
-        run: |
-          ls -l boot-*.log || true
-          for f in boot-*.log; do echo "===== $f ====="; cat "$f"; done
-      - name: Commit boot log to repo
-        if: always()
-        run: |
-          mkdir -p logs
-          cp boot-*.log logs/ 2>/dev/null || true
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f logs/
-          git commit -m "Boot log ${{ github.run_id }}" || echo "nothing to commit"
-          git push || echo "push failed"
       - name: Upload logs
         if: always()
         uses: actions/upload-artifact@v4
