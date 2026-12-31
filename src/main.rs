@@ -786,7 +786,7 @@ mod kvm {
                                         if let Some(irq_no) =
                                             pci_bus.io_write(port, val, size, guest_mem)
                                         {
-                                            for level in [1u32, 0] {
+                                            for level in [1u32] {
                                                 let irq = IrqLevel {
                                                     irq: irq_no,
                                                     level,
@@ -827,7 +827,7 @@ mod kvm {
                                 }
                             }
                             if serial.irq_pending() {
-                                for level in [1u32, 0] {
+                                for level in [1u32] {
                                     let irq = IrqLevel {
                                         irq: crate::serial::COM1_IRQ,
                                         level,
@@ -875,7 +875,7 @@ mod kvm {
                                 let value = u32::from_le_bytes(bytes[..4].try_into().unwrap());
                                 match pci_bus.mmio_write(addr, value, guest_mem) {
                                     Some(Some(irq_no)) => {
-                                        for level in [1u32, 0] {
+                                        for level in [1u32] {
                                             let irq = IrqLevel { irq: irq_no, level };
                                             unsafe {
                                                 ffi::ioctl(vm_fd, KVM_IRQ_LINE, &irq as *const _)
@@ -913,6 +913,14 @@ mod kvm {
                             eprintln!("[kvm] exit reason {other}");
                             break;
                         }
+                    }
+                    // Sync level-triggered INTx lines from ISR state.
+                    for (irq_no, asserted) in pci_bus.irq_levels() {
+                        let irq = IrqLevel {
+                            irq: irq_no,
+                            level: asserted as u32,
+                        };
+                        unsafe { ffi::ioctl(vm_fd, KVM_IRQ_LINE, &irq as *const _) };
                     }
                 }
                 Ok(())

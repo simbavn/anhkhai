@@ -261,9 +261,9 @@ impl ModernDevice {
             subsystem_id: 16,
             class_code: 0x0300_00, // VGA compatible controller
             irq: GPU_IRQ,
-            bar: 0,
+            bar: 0xE100_0000,
             bar_sizing: false,
-            command: 0,
+            command: 0x2,
             device_features: VIRTIO_F_VERSION_1,
             driver_features: 0,
             device_feature_select: 0,
@@ -282,9 +282,9 @@ impl ModernDevice {
             subsystem_id: 18,
             class_code: 0x0900_00, // input device
             irq: INPUT_IRQ,
-            bar: 0,
+            bar: 0xE101_0000,
             bar_sizing: false,
-            command: 0,
+            command: 0x2,
             device_features: VIRTIO_F_VERSION_1,
             driver_features: 0,
             device_feature_select: 0,
@@ -313,9 +313,9 @@ impl ModernDevice {
             subsystem_id: 19,
             class_code: 0xFF00_00,
             irq: crate::pci::VSOCK_IRQ,
-            bar: 0,
+            bar: 0xE102_0000,
             bar_sizing: false,
-            command: 0,
+            command: 0x2,
             device_features: VIRTIO_F_VERSION_1,
             driver_features: 0,
             device_feature_select: 0,
@@ -334,6 +334,10 @@ impl ModernDevice {
                 bytes: 0,
             }),
         }
+    }
+
+    pub fn isr_pending(&self) -> bool {
+        self.isr != 0
     }
 
     pub fn mmio_base(&self) -> Option<u32> {

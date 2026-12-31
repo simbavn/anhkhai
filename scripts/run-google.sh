@@ -9,7 +9,7 @@ LOG="${LOG:-boot-$(date +%Y%m%d-%H%M%S).log}"
 cargo build --release
 echo "serial log: $LOG"
 ./target/release/android-rust-emu \
-  --ram-mib 4096 --cpus 4 --width 1080 --height 2400 \
+  --ram-mib 4096 --cpus 1 --width 1080 --height 2400 \
   --boot --net-user --gpu-3d --input --ranchu-devices \
   --kernel "$IMG_DIR/kernel-ranchu" \
   --initrd "$IMG_DIR/ramdisk.img" \

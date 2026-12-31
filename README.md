@@ -520,3 +520,12 @@ Log Actions v0.14: kernel + Android init chạy ~42s, dừng vì
 -5, init không thấy metadata/super/vbmeta. Nguyên nhân: vùng RAM
 KVM 0..4GiB che MMIO IOAPIC/LAPIC. Sửa: tách RAM 0..0xE0000000 và
 4GiB.. , lỗ MMIO không map để irqchip trong kernel trả lời.
+
+### ACPI/BAR/INTx theo kiểm tra chéo (v0.16)
+
+FADT HW-reduced ACPI (bit 20, bỏ SMI_CMD/ACPI_ENABLE, SCI GSI 9;
+vsock chuyển IRQ 14), DSDT _BBN/_SEG/_CRS (bus 0, IO 0x1000-0xFFFF,
+MMIO 0xE0000000-0xEFFFFFFF tránh IOAPIC/LAPIC/TSS), preset legacy
+I/O BAR 0xC000+slot*0x40|1, modern BAR 0xE1000000/0xE1010000/
+0xE1020000, bỏ MP entry trùng slot2, cờ PCI INTx active-low/level
+0x000F, giữ level INTx theo ISR, script chạy tạm --cpus 1.

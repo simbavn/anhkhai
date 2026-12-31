@@ -28,7 +28,7 @@ pub const RNG_IRQ: u32 = 15;
 pub const CONSOLE_SLOT: u8 = 11;
 pub const CONSOLE_IRQ: u32 = 3;
 pub const VSOCK_SLOT: u8 = 12;
-pub const VSOCK_IRQ: u32 = 9;
+pub const VSOCK_IRQ: u32 = 14;
 pub const QUEUE_SIZE: u16 = 128;
 const BAR0_SIZE: u32 = 0x40; // 64 bytes of I/O space
 
@@ -62,9 +62,9 @@ impl VirtioPciBlk {
             slot,
             irq,
             blk,
-            bar0: 0,
+            bar0: 0xC000 + slot as u32 * 0x40 | 1,
             bar0_sizing: false,
-            command: 0,
+            command: 0x1,
             guest_features: 0,
             queue_select: 0,
             queue_pfn: 0,
@@ -202,9 +202,9 @@ impl VirtioPciNet {
     pub fn new() -> VirtioPciNet {
         VirtioPciNet {
             net: VirtioNet::new(),
-            bar0: 0,
+            bar0: 0xC000 + 7 * 0x40 | 1,
             bar0_sizing: false,
-            command: 0,
+            command: 0x1,
             guest_features: 0,
             queue_select: 0,
             queue_pfns: [0; 2],
@@ -345,9 +345,9 @@ pub struct VirtioPciRng {
 impl VirtioPciRng {
     pub fn new() -> VirtioPciRng {
         VirtioPciRng {
-            bar0: 0,
+            bar0: 0xC000 + 10 * 0x40 | 1,
             bar0_sizing: false,
-            command: 0,
+            command: 0x1,
             guest_features: 0,
             queue_pfn: 0,
             status: 0,
@@ -480,9 +480,9 @@ pub struct VirtioPciConsole {
 impl VirtioPciConsole {
     pub fn new() -> VirtioPciConsole {
         VirtioPciConsole {
-            bar0: 0,
+            bar0: 0xC000 + 11 * 0x40 | 1,
             bar0_sizing: false,
-            command: 0,
+            command: 0x1,
             guest_features: 0,
             queue_select: 0,
             queue_pfns: [0; 2],
@@ -632,6 +632,32 @@ pub struct PciBus {
 }
 
 impl PciBus {
+
+    /// (irq, asserted) for every device, from ISR state: PCI INTx is
+    /// level-triggered, asserted while ISR is nonzero.
+    pub fn irq_levels(&self) -> Vec<(u32, bool)> {
+        let mut v: Vec<(u32, bool)> =
+            self.blks.iter().map(|b| (b.irq, b.isr != 0)).collect();
+        if let Some(n) = &self.net {
+            v.push((VIRTIO_NET_IRQ, n.isr != 0));
+        }
+        if let Some(g) = &self.gpu {
+            v.push((g.irq, g.isr_pending()));
+        }
+        if let Some(i) = &self.input {
+            v.push((i.irq, i.isr_pending()));
+        }
+        if let Some(vs) = &self.vsock {
+            v.push((vs.irq, vs.isr_pending()));
+        }
+        if let Some(r) = &self.rng {
+            v.push((RNG_IRQ, r.isr != 0));
+        }
+        if let Some(c) = &self.console {
+            v.push((CONSOLE_IRQ, c.isr != 0));
+        }
+        v
+    }
     pub fn new(blks: Vec<VirtioPciBlk>) -> PciBus {
         PciBus {
             config_address: 0,

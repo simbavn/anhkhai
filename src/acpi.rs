@@ -89,12 +89,14 @@ pub fn build_fadt() -> Vec<u8> {
     put32(&mut t, 40, DSDT_ADDR as u32); // DSDT
     t[45] = 1; // preferred PM profile: desktop
     put32(&mut t, 46, 9); // SCI_INT (u16 at 46) — value fits
-    put32(&mut t, 48, 0xB2); // SMI_CMD port
-    t[52] = 0xA0; // ACPI_ENABLE
-    t[53] = 0xA1; // ACPI_DISABLE
+    // HW-reduced ACPI: no SMI_CMD / ACPI_ENABLE handshake, no PM1
+    // blocks; kernel enables ACPI interpreter directly for _PRT/_CRS.
+    put32(&mut t, 48, 0); // SMI_CMD unused
+    t[52] = 0; // ACPI_ENABLE unused
+    t[53] = 0; // ACPI_DISABLE unused
     put32(&mut t, 76, 0x408); // PM_TMR_BLK
     t[91] = 4; // PM_TMR_LEN
-    put32(&mut t, 112, 0x0000_0001); // flags: WBINVD
+    put32(&mut t, 112, 0x0010_0001); // flags: WBINVD | HW_REDUCED_ACPI (bit 20)
     put64(&mut t, 140, DSDT_ADDR); // X_DSDT
     // X_PM_TMR_BLK generic address structure at 208: system I/O, 32-bit
     t[208] = 1; // address space: system I/O
@@ -210,6 +212,55 @@ fn aml_string(s: &str) -> Vec<u8> {
     o
 }
 
+fn aml_buffer(data: &[u8]) -> Vec<u8> {
+    let mut body = aml_int(data.len() as u64);
+    body.extend_from_slice(data);
+    let mut out = vec![0x11]; // BufferOp
+    out.extend_from_slice(&aml_pkg_len(body.len() + aml_pkg_len(body.len() + 1).len()));
+    out.extend_from_slice(&body);
+    out
+}
+
+fn crs_resources() -> Vec<u8> {
+    let mut r = Vec::new();
+    // WordBusNumber: bus 0..0
+    r.push(0x88);
+    r.extend_from_slice(&13u16.to_le_bytes());
+    r.push(2); // resource type: bus number
+    r.push(0x0C); // flags: min/max fixed
+    r.extend_from_slice(&0u16.to_le_bytes()); // granularity
+    r.extend_from_slice(&0u16.to_le_bytes()); // min
+    r.extend_from_slice(&0u16.to_le_bytes()); // max
+    r.extend_from_slice(&0u16.to_le_bytes()); // translation
+    r.extend_from_slice(&1u16.to_le_bytes()); // length
+    // DWordIO: 0x1000..0xFFFF (legacy virtio I/O BARs live at 0xC000+)
+    r.push(0x87);
+    r.extend_from_slice(&23u16.to_le_bytes());
+    r.push(1); // resource type: I/O
+    r.push(0x0C);
+    r.push(0x03); // type-specific: whole range decode
+    r.extend_from_slice(&0u32.to_le_bytes());
+    r.extend_from_slice(&0x1000u32.to_le_bytes());
+    r.extend_from_slice(&0xFFFFu32.to_le_bytes());
+    r.extend_from_slice(&0u32.to_le_bytes());
+    r.extend_from_slice(&0xF000u32.to_le_bytes());
+    // DWordMemory: 0xE0000000..0xEFFFFFFF, avoiding IOAPIC/LAPIC/TSS
+    r.push(0x87);
+    r.extend_from_slice(&23u16.to_le_bytes());
+    r.push(0); // resource type: memory
+    r.push(0x0C);
+    r.push(0x00);
+    r.extend_from_slice(&0u32.to_le_bytes());
+    r.extend_from_slice(&0xE000_0000u32.to_le_bytes());
+    r.extend_from_slice(&0xEFFF_FFFFu32.to_le_bytes());
+    r.extend_from_slice(&0u32.to_le_bytes());
+    r.extend_from_slice(&0x1000_0000u32.to_le_bytes());
+    // End tag
+    r.push(0x79);
+    r.push(0);
+    r
+}
+
 pub fn build_dsdt() -> Vec<u8> {
     // _PRT: one route — PCI slot 1 (address 0x0001FFFF), pin INTA (0),
     // no link device (0), GSI 11.
@@ -222,12 +273,15 @@ pub fn build_dsdt() -> Vec<u8> {
         ])
     };
     // slot 1 virtio-blk -> GSI 11, slot 2 virtio-net -> GSI 10
-    let prt = aml_package(&[route(1, VIRTIO_BLK_GSI), route(2, 6), route(3, 7), route(6, 8), route(7, 10), route(8, 12), route(9, 5), route(10, 15), route(11, 3), route(12, 9)]);
+    let prt = aml_package(&[route(1, VIRTIO_BLK_GSI), route(2, 6), route(3, 7), route(6, 8), route(7, 10), route(8, 12), route(9, 5), route(10, 15), route(11, 3), route(12, 14)]);
 
     let mut device_body = Vec::new();
     device_body.extend_from_slice(b"PCI0");
     device_body.extend_from_slice(&aml_name(b"_HID", &aml_string("PNP0A03")));
     device_body.extend_from_slice(&aml_name(b"_ADR", &aml_int(0)));
+    device_body.extend_from_slice(&aml_name(b"_BBN", &aml_int(0)));
+    device_body.extend_from_slice(&aml_name(b"_SEG", &aml_int(0)));
+    device_body.extend_from_slice(&aml_name(b"_CRS", &aml_buffer(&crs_resources())));
     device_body.extend_from_slice(&aml_name(b"_PRT", &prt));
 
     let mut device = vec![0x5B, 0x82]; // DeviceOp (ext)
@@ -299,26 +353,17 @@ pub fn build_mp_config(cpus: u32) -> Vec<u8> {
     // source bus IRQ: bits 0-1 pin, bits 2-6 device.
     entries.push(3);
     entries.push(0); // INT
-    entries.extend_from_slice(&0x000Du16.to_le_bytes()); // active high, edge
+    entries.extend_from_slice(&0x000Fu16.to_le_bytes()); // PCI INTx: active low, level
     entries.push(0); // source bus PCI
     entries.push((1 << 2) | 0); // device 1, INTA
     entries.push(0); // dest IOAPIC id
     entries.push(VIRTIO_BLK_GSI as u8); // dest pin
     count += 1;
-    // I/O interrupt assignment: PCI slot 2 INTA -> IOAPIC pin 10 (virtio-net)
-    entries.push(3);
-    entries.push(0);
-    entries.extend_from_slice(&0x000Du16.to_le_bytes());
-    entries.push(0);
-    entries.push(2 << 2);
-    entries.push(0);
-    entries.push(10);
-    count += 1;
     // PCI slot 3 INTA -> pin 12 (virtio-gpu), slot 4 INTA -> pin 5 (virtio-input)
-    for (slot, pin) in [(2u8, 6u8), (3, 7), (6, 8), (7, 10), (8, 12), (9, 5), (10, 15), (11, 3), (12, 9)] {
+    for (slot, pin) in [(2u8, 6u8), (3, 7), (6, 8), (7, 10), (8, 12), (9, 5), (10, 15), (11, 3), (12, 14)] {
         entries.push(3);
         entries.push(0);
-        entries.extend_from_slice(&0x000Du16.to_le_bytes());
+        entries.extend_from_slice(&0x000Fu16.to_le_bytes());
         entries.push(0);
         entries.push(slot << 2);
         entries.push(0);
@@ -467,7 +512,7 @@ mod tests {
     fn mp_config_irq_routing() {
         let mp = build_mp_config(2);
         let count = u16::from_le_bytes(mp[34..36].try_into().unwrap());
-        assert_eq!(count, 19);
+        assert_eq!(count, 18);
         // Find the PCI interrupt assignment: type 3, source bus 0, pin 11.
         let mut found = false;
         let mut i = 44;
