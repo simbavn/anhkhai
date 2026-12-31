@@ -227,12 +227,13 @@ fn crs_resources() -> Vec<u8> {
     r.push(0x88);
     r.extend_from_slice(&13u16.to_le_bytes());
     r.push(2); // resource type: bus number
-    r.push(0x0C); // flags: min/max fixed
+    r.push(0x0C); // general flags: min/max fixed
+    r.push(0); // type-specific flags (missing byte broke _CRS parse)
     r.extend_from_slice(&0u16.to_le_bytes()); // granularity
-    r.extend_from_slice(&0u16.to_le_bytes()); // min
-    r.extend_from_slice(&0u16.to_le_bytes()); // max
+    r.extend_from_slice(&0u16.to_le_bytes()); // min bus
+    r.extend_from_slice(&0xFFu16.to_le_bytes()); // max bus
     r.extend_from_slice(&0u16.to_le_bytes()); // translation
-    r.extend_from_slice(&1u16.to_le_bytes()); // length
+    r.extend_from_slice(&0x100u16.to_le_bytes()); // length
     // DWordIO: 0x1000..0xFFFF (legacy virtio I/O BARs live at 0xC000+)
     r.push(0x87);
     r.extend_from_slice(&23u16.to_le_bytes());

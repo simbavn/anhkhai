@@ -529,3 +529,10 @@ MMIO 0xE0000000-0xEFFFFFFF tránh IOAPIC/LAPIC/TSS), preset legacy
 I/O BAR 0xC000+slot*0x40|1, modern BAR 0xE1000000/0xE1010000/
 0xE1020000, bỏ MP entry trùng slot2, cờ PCI INTx active-low/level
 0x000F, giữ level INTx theo ISR, script chạy tạm --cpus 1.
+
+### Sửa _CRS WordBusNumber (v0.17)
+
+Log Actions v0.16: ACPI/IOAPIC/IRQ routing qua, nhưng
+`failed to parse _CRS error -5`, bus PCI không present, virtio
+không probe. Nguyên nhân: WordBusNumber thiếu byte type-specific
+flags. Sửa descriptor và khai bus range 0..255.
