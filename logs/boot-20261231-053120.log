@@ -1,0 +1,36 @@
+android-rust-emu MVP
+config: RAM 4096 MiB | vCPUs 4 | display 1080x2400 (framebuffer 9.9 MiB)
+guest RAM: mmap 4.0 GiB ok (checksum 0xb9d103fd6854a325)
+framebuffer: 1080x2400 RGBA8888 allocated+painted (sum 0x0027792134dc0000)
+input: touch event queue OK (8 evdev events generated)
+kernel: images/google-35/x86_64/kernel-ranchu — Linux bzImage kernel (19.4 MiB)
+virtio-blk (PCI 00:01.0, IRQ 11): images/google-35/x86_64/system.img capacity 6985728 sectors (3.3 GiB)
+virtio-blk (PCI 00:02.0, IRQ 6): images/google-35/x86_64/vendor.img capacity 227328 sectors (111.0 MiB)
+virtio-blk (PCI 00:03.0, IRQ 7): images/google-35/userdata.img capacity 16777216 sectors (8.0 GiB)
+virtio-blk (PCI 00:06.0, IRQ 8): images/google-35/x86_64/encryptionkey.img capacity 36864 sectors (18.0 MiB)
+kernel: images/google-35/x86_64/kernel-ranchu (19.4 MiB)
+bzImage header: boot protocol 2.15, setup 31 sectors, syssize 19881 KiB, code32_start 0x100000, initrd_addr_max 0x7fffffff, alignment 0x200000, relocatable=true, xloadflags 0x0023, cmdline_size 2047, payload 708+20323256 bytes, pref_address 0x1000000, init_size 47628 KiB
+initrd: images/google-35/x86_64/ramdisk.img (2.1 MiB)
+boot plan: kernel @0x100000, boot_params @0x10000, cmdline @0x20000, initrd @0x7fdf1000 (2154591 bytes), GDT @0x500, stack @0x8f000, entry RIP 0x100000
+cmdline: "8250.nr_uarts=1 clocksource=pit console=ttyS0 earlyprintk=serial androidboot.hardware=ranchu androidboot.selinux=permissive androidboot.qemu=1"
+loaded+verified: kernel protected-mode image @ 0x100000 (64 bytes checked)
+loaded+verified: boot_params zero page @ 0x10000 (512 bytes checked)
+loaded+verified: cmdline @ 0x20000 (143 bytes checked)
+loaded+verified: initrd @ 0x7fdf1000 (64 bytes checked)
+loaded+verified: GDT @ 0x500 (40 bytes checked)
+loaded+verified: RSDP table @ 0xe0000 (36 bytes)
+loaded+verified: XSDT table @ 0xe1000 (52 bytes)
+loaded+verified: FADT table @ 0xe2000 (276 bytes)
+loaded+verified: MADT table @ 0xe3000 (104 bytes)
+loaded+verified: DSDT table @ 0xe4000 (201 bytes)
+loaded+verified: MP config table @ 0xe8000 (260 bytes)
+loaded+verified: MP float table @ 0xf0000 (16 bytes)
+virtio-blk PCI 00:01.0 IRQ 11: images/google-35/x86_64/system.img (6985728 sectors)
+virtio-blk PCI 00:02.0 IRQ 6: images/google-35/x86_64/vendor.img (227328 sectors)
+virtio-blk PCI 00:03.0 IRQ 7: images/google-35/userdata.img (16777216 sectors)
+virtio-blk PCI 00:06.0 IRQ 8: images/google-35/x86_64/encryptionkey.img (36864 sectors)
+virtio-gpu PCI 00:08.0 IRQ 12: 1080x2400 2D scanout + gfxstream capset plumbing (no host renderer)
+virtio-input PCI 00:09.0 IRQ 5: touch/mouse/key event queue
+virtio-rng PCI 00:10.0 IRQ 15, virtio-console PCI 00:11.0 IRQ 3,              virtio-vsock PCI 00:12.0 IRQ 9 (guest CID 3)
+virtio-net PCI 00:07.0 IRQ 10: MAC 52:54:00:12:34:56 (user-net NAT 10.0.2.15/24 gw 10.0.2.2 dns 10.0.2.3 backend)
+KVM: /dev/kvm available, API version 12 — booting kernel
