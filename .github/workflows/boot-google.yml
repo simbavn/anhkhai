@@ -1,0 +1,58 @@
+name: boot-google-image
+# Free path only: public-repo GitHub Actions Ubuntu x64 runner.
+# Standard x64 Linux runners expose /dev/kvm after the udev step below;
+# graphics are software (Mesa lavapipe Vulkan + llvmpipe EGL/GLES),
+# no paid host, no GPU runner.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "src/**"
+      - "scripts/**"
+      - ".github/workflows/boot-google.yml"
+permissions:
+  contents: read
+jobs:
+  boot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enable KVM access
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm
+      - name: Software graphics (free, no GPU)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y mesa-vulkan-drivers libegl1 libgles2 vulkan-tools
+          vulkaninfo --summary || true
+          ls /usr/share/vulkan/icd.d/ || true
+      - name: Rust tests + build
+        run: |
+          cargo test
+          cargo build --release
+      - name: Download Google image (official, checksum-verified)
+        run: |
+          mkdir -p images/google-35
+          curl -L --fail -o images/x86_64-35_r09.zip \
+            https://dl.google.com/android/repository/sys-img/google_apis/x86_64-35_r09.zip
+          echo "0103e6dab21290c4b9d16550a3ce99476f884eef  images/x86_64-35_r09.zip" | sha1sum -c -
+          unzip -q -o images/x86_64-35_r09.zip -d images/google-35
+          truncate -s 8G images/google-35/userdata.img
+      - name: Preflight
+        run: scripts/preflight.sh || true
+      - name: Boot attempt (serial log captured, 10 min cap)
+        run: |
+          timeout 600 scripts/run-google.sh || echo "boot exited/timeout: $?"
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: boot-logs
+          path: |
+            boot-*.log
+          if-no-files-found: warn

@@ -1,0 +1,17 @@
+[package]
+name = "android-rust-emu"
+version = "0.13.0"
+edition = "2021"
+description = "Ultra-light Rust VMM core aimed at running Android guests via KVM"
+license = "MIT OR Apache-2.0"
+
+# Zero external crates on purpose: the whole point is a tiny binary and a
+# small trusted computing base. Everything below talks to the Linux kernel
+# (mmap / KVM ioctls) through direct libc FFI declarations.
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
