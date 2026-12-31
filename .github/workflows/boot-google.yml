@@ -48,6 +48,11 @@ jobs:
       - name: Boot attempt (serial log captured, 10 min cap)
         run: |
           timeout 600 scripts/run-google.sh || echo "boot exited/timeout: $?"
+      - name: Show boot log
+        if: always()
+        run: |
+          ls -l boot-*.log || true
+          for f in boot-*.log; do echo "===== $f ====="; cat "$f"; done
       - name: Upload logs
         if: always()
         uses: actions/upload-artifact@v4
