@@ -11,7 +11,7 @@ on:
       - "scripts/**"
       - ".github/workflows/boot-google.yml"
 permissions:
-  contents: read
+  contents: write
 jobs:
   boot:
     runs-on: ubuntu-24.04
@@ -53,6 +53,16 @@ jobs:
         run: |
           ls -l boot-*.log || true
           for f in boot-*.log; do echo "===== $f ====="; cat "$f"; done
+      - name: Commit boot log to repo
+        if: always()
+        run: |
+          mkdir -p logs
+          cp boot-*.log logs/ 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f logs/
+          git commit -m "Boot log ${{ github.run_id }}" || echo "nothing to commit"
+          git push || echo "push failed"
       - name: Upload logs
         if: always()
         uses: actions/upload-artifact@v4
