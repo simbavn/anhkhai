@@ -133,7 +133,17 @@ pub fn plan(
     let pm_len = kernel_file_len
         .checked_sub(header.pm_offset() as u64)
         .ok_or("kernel file shorter than its setup part")?;
-    if KERNEL_LOAD_ADDR + pm_len.max(header.init_size as u64) > ram_bytes {
+    // Load at the kernel's preferred address when it fits: ranchu
+    // pref_address is 0x1000000 and its decompressor expects room for
+    // init_size there; loading at 1 MiB hung silently on real KVM.
+    let kernel_addr = if header.pref_address >= KERNEL_LOAD_ADDR
+        && header.pref_address + pm_len.max(header.init_size as u64) <= ram_bytes
+    {
+        header.pref_address
+    } else {
+        KERNEL_LOAD_ADDR
+    };
+    if kernel_addr + pm_len.max(header.init_size as u64) > ram_bytes {
         return Err("guest RAM too small for kernel image".into());
     }
     // initrd: as high as possible, page aligned, below initrd_addr_max.
@@ -145,20 +155,20 @@ pub fn plan(
             .checked_sub(initrd_len)
             .ok_or("guest RAM too small for initrd")?
             & !0xFFF;
-        if addr < KERNEL_LOAD_ADDR + pm_len.max(header.init_size as u64) {
+        if addr < kernel_addr + pm_len.max(header.init_size as u64) {
             return Err("initrd would overlap the kernel".into());
         }
         addr
     };
     Ok(BootPlan {
-        kernel_addr: KERNEL_LOAD_ADDR,
+        kernel_addr,
         boot_params_addr: BOOT_PARAMS_ADDR,
         cmdline_addr: CMDLINE_ADDR,
         initrd_addr,
         initrd_size: initrd_len,
         gdt_addr: GDT_ADDR,
         stack_addr: STACK_ADDR,
-        entry_rip: KERNEL_LOAD_ADDR,
+        entry_rip: kernel_addr,
     })
 }
 
@@ -205,12 +215,25 @@ pub fn build_zero_page(
     put_u32(&mut page, 0x21C, plan.initrd_size as u32); // ramdisk_size
     put_u32(&mut page, 0x228, plan.cmdline_addr as u32); // cmd_line_ptr
 
-    // e820: [0, 640K) usable, [640K, 1M) reserved, [1M, RAM) usable.
-    let entries: [(u64, u64, u32); 3] = [
-        (0, 0x9_FC00, 1),                              // usable low RAM
-        (0x9_FC00, 0x10_0000 - 0x9_FC00, 2),           // reserved hole
-        (0x10_0000, ram_bytes.saturating_sub(0x10_0000), 1), // usable high RAM
+    // e820: low RAM, reserved hole, high RAM up to the MMIO hole
+    // (0xE0000000..4 GiB reserved for APIC/PCI BARs), RAM above 4 GiB.
+    let mmio_hole = 0xE000_0000u64;
+    let mut entries: Vec<(u64, u64, u32)> = vec![
+        (0, 0x9_FC00, 1),
+        (0x9_FC00, 0x10_0000 - 0x9_FC00, 2),
     ];
+    if ram_bytes > 0x10_0000 {
+        let high_end = ram_bytes.min(mmio_hole);
+        if high_end > 0x10_0000 {
+            entries.push((0x10_0000, high_end - 0x10_0000, 1));
+        }
+    }
+    if ram_bytes > mmio_hole {
+        entries.push((mmio_hole, 0x1_0000_0000 - mmio_hole, 2));
+    }
+    if ram_bytes > 0x1_0000_0000 {
+        entries.push((0x1_0000_0000, ram_bytes - 0x1_0000_0000, 1));
+    }
     put_u8(&mut page, 0x1E8, entries.len() as u8); // e820_entries
     for (i, (addr, len, ty)) in entries.iter().enumerate() {
         let off = 0x2D0 + i * 20;
@@ -263,7 +286,7 @@ mod tests {
         let p = plan(&h, ram, img.len() as u64, 1024 * 1024, "console=ttyS0").unwrap();
         let page = build_zero_page(&img, &h, &p, ram);
         assert_eq!(&page[0x202..0x206], b"HdrS");
-        assert_eq!(page[0x1E8], 3); // e820 entries
+        assert!(page[0x1E8] >= 3); // e820 entries
         assert_eq!(u32le(&page, 0x228), CMDLINE_ADDR as u32);
         assert_eq!(u32le(&page, 0x218), p.initrd_addr as u32);
         // third e820 entry: 1 MiB .. RAM usable

@@ -349,6 +349,8 @@ mod kvm {
     const KVM_SET_REGS: u64 = 0x4090_AE82;
     const KVM_GET_SREGS: u64 = 0x8138_AE83;
     const KVM_SET_SREGS: u64 = 0x4138_AE84;
+    const KVM_GET_SUPPORTED_CPUID: u64 = 0xC008_AE05;
+    const KVM_SET_CPUID2: u64 = 0x4008_AE90;
 
     #[repr(C)]
     #[derive(Default, Clone, Copy)]
@@ -626,6 +628,25 @@ mod kvm {
             if vcpu_fd < 0 {
                 return Err(io::Error::last_os_error());
             }
+            // Give the guest the host-supported CPUID; without it the
+            // kernel can stall in early CPU setup with no serial output.
+            {
+                let mut cpuid_buf = vec![0u8; 8 + 256 * 40];
+                cpuid_buf[0..4].copy_from_slice(&256u32.to_le_bytes());
+                if unsafe {
+                    ffi::ioctl(
+                        self.raw(),
+                        KVM_GET_SUPPORTED_CPUID,
+                        cpuid_buf.as_mut_ptr(),
+                    )
+                } >= 0
+                {
+                    let _ = unsafe {
+                        ffi::ioctl(vcpu_fd, KVM_SET_CPUID2, cpuid_buf.as_ptr())
+                    };
+                    eprintln!("[kvm] CPUID set from host-supported set");
+                }
+            }
 
             // Special registers: flat 32-bit protected mode, paging off.
             let mut sregs = Sregs::default();
@@ -655,6 +676,7 @@ mod kvm {
             if unsafe { ffi::ioctl(vcpu_fd, KVM_GET_REGS, &mut regs as *mut _) } < 0 {
                 return Err(io::Error::last_os_error());
             }
+            regs = Regs::default();
             regs.rip = plan.entry_rip;
             regs.rsi = plan.boot_params_addr; // boot protocol: RSI = zero page
             regs.rsp = plan.stack_addr;
@@ -679,6 +701,18 @@ mod kvm {
             }
 
             let mut printed = 0usize;
+            let exit_count = std::sync::Arc::new(std::sync::atomic::AtomicU64::new(0));
+            {
+                let exit_count = exit_count.clone();
+                std::thread::spawn(move || loop {
+                    std::thread::sleep(std::time::Duration::from_secs(10));
+                    eprintln!(
+                        "[kvm] heartbeat: {} exits so far",
+                        exit_count.load(std::sync::atomic::Ordering::Relaxed)
+                    );
+                });
+            }
+            let mut first_io_logged = 0u32;
             let result = (|| -> io::Result<()> {
                 for _ in 0..2_000_000u64 {
                     if unsafe { ffi::ioctl(vcpu_fd, KVM_RUN, 0) } < 0 {
@@ -686,6 +720,7 @@ mod kvm {
                     }
                     let reason =
                         unsafe { std::ptr::read_unaligned(run.add(8) as *const u32) };
+                    exit_count.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
                     match reason {
                         2 => {
                             // KVM_EXIT_IO
@@ -773,11 +808,19 @@ mod kvm {
                                     };
                                 }
                             }
+                            if first_io_logged < 20 {
+                                first_io_logged += 1;
+                                eprintln!(
+                                    "[io] dir={direction} port={port:#x} size={size} count={count}"
+                                );
+                            }
                             if serial.output.len() > printed {
                                 print!(
                                     "{}",
                                     String::from_utf8_lossy(&serial.output[printed..])
                                 );
+                                use std::io::Write;
+                                let _ = std::io::stdout().flush();
                                 printed = serial.output.len();
                             }
                         }

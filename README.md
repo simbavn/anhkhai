@@ -503,3 +503,12 @@ không tự tạo tài khoản/trả phí. Đường miễn phí thật:
   (boot log, launcher/scanout, mạng); đăng nhập tài khoản game trên
   runner công khai không nên làm (bảo mật + điều khoản), bước đó cần
   máy của sếp/người dùng.
+
+### Sửa boot KVM theo log Actions thật (v0.14)
+
+Log thật `logs/boot-20261231-053120.log` trên repo simbavn/anhkhai:
+KVM API 12 có, kernel/ramdisk/4 đĩa nạp xong, treo không serial.
+Sửa: nạp kernel tại pref_address (ranchu 0x1000000), e820 chừa lỗ
+MMIO 0xE0000000..4GiB, đặt CPUID host-supported cho vCPU, zero regs,
+flush serial ngay, heartbeat 10s đếm exit + log 20 IO đầu tiên,
+cmdline earlyprintk=serial,0x3f8,115200 loglevel=8 nokaslr.
