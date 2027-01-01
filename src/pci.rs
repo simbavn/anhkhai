@@ -166,6 +166,10 @@ impl VirtioPciBlk {
                 if self.queue_pfn != 0 {
                     let handled = self.blk.process(mem);
                     if handled > 0 {
+                        eprintln!(
+                            "[blk] slot {} handled {} request(s), total {}",
+                            self.slot, handled, self.blk.requests
+                        );
                         self.isr |= 0x1;
                         return true;
                     }

@@ -125,6 +125,7 @@ pub struct VirtioBlk {
     backing: File,
     pub capacity_sectors: u64,
     pub queue: VirtQueue,
+    pub requests: u64,
 }
 
 impl VirtioBlk {
@@ -138,6 +139,7 @@ impl VirtioBlk {
             backing,
             capacity_sectors: len / 512,
             queue,
+            requests: 0,
         })
     }
 
@@ -148,6 +150,7 @@ impl VirtioBlk {
             let written = self.handle_one(mem, &chain);
             self.queue.push_used(mem, head, written);
             handled += 1;
+            self.requests += 1;
         }
         handled
     }

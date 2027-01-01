@@ -571,3 +571,9 @@ Log v0.21 capacity/partition đúng, vsock thiếu VERSION_1.
 Offset common config sửa đúng chuẩn: device_feature_select
 0x00, device_feature 0x04, driver_feature_select 0x08,
 driver_feature 0x0C.
+
+### Chẩn đoán init fatal reboot (v0.23)
+
+Log v0.22 reboot bootloader lặng sau load module, không dòng
+lỗi init. Thêm androidboot.init_fatal_panic=true và log số
+request virtio-blk theo slot.
