@@ -354,59 +354,57 @@ impl ModernDevice {
             .unwrap_or(false)
     }
 
-    // PCI config space, including virtio capabilities at 0x40..
-    pub fn config_read(&self, offset: u8) -> u32 {
-        match offset {
-            0x00 => ((self.device_id as u32) << 16) | 0x1AF4,
-            0x04 => 0x0010_0000 | self.command as u32, // status: capabilities
-            0x08 => self.class_code,
-            0x10 => {
-                if self.bar_sizing {
-                    !(BAR_SIZE - 1)
-                } else {
-                    self.bar
-                }
-            }
-            0x2C => ((self.subsystem_id as u32) << 16) | 0x1AF4,
-            0x34 => 0x40, // capabilities pointer
-            0x3C => (1 << 8) | self.irq,
-            0x40..=0x7F => self.capability_read(offset),
-            _ => 0,
-        }
-    }
-
-    fn capability_read(&self, offset: u8) -> u32 {
-        // Four vendor-specific capabilities, each:
-        //   id=9, next, len, cfg_type, bar, padding[3], offset u32, length u32
-        // notify cap has an extra notify_off_multiplier u32.
-        let caps: [(u8, u8, u8, u32, u32); 4] = [
-            // (start, next, cfg_type, bar offset, length)
-            (0x40, 0x50, 1, COMMON_OFF, 0x1000),       // common
-            (0x50, 0x64, 2, NOTIFY_OFF, 0x1000),       // notify
-            (0x64, 0x74, 3, ISR_OFF, 0x1000),          // ISR
-            (0x74, 0x00, 4, DEVICE_CFG_OFF, 0x1000),   // device
+    // PCI config space as a byte array, including virtio capabilities
+    // at 0x40..; byte/word/dword reads all slice the same bytes.
+    pub fn config_bytes(&self) -> [u8; 256] {
+        let mut b = [0u8; 256];
+        b[0x00..0x02].copy_from_slice(&0x1AF4u16.to_le_bytes());
+        b[0x02..0x04].copy_from_slice(&self.device_id.to_le_bytes());
+        b[0x04..0x06].copy_from_slice(&self.command.to_le_bytes());
+        b[0x06..0x08].copy_from_slice(&0x0010u16.to_le_bytes()); // status: caps
+        b[0x08..0x0C].copy_from_slice(&self.class_code.to_le_bytes());
+        let bar = if self.bar_sizing {
+            !(BAR_SIZE - 1)
+        } else {
+            self.bar
+        };
+        b[0x10..0x14].copy_from_slice(&bar.to_le_bytes());
+        b[0x2C..0x2E].copy_from_slice(&0x1AF4u16.to_le_bytes());
+        b[0x2E..0x30].copy_from_slice(&self.subsystem_id.to_le_bytes());
+        b[0x34] = 0x40; // capabilities pointer
+        b[0x3C] = self.irq as u8;
+        b[0x3D] = 1; // interrupt pin INTA
+        let caps: [(usize, u8, u8, u32, u32); 4] = [
+            (0x40, 0x50, 1, COMMON_OFF, 0x1000),
+            (0x50, 0x64, 2, NOTIFY_OFF, 0x1000),
+            (0x64, 0x74, 3, ISR_OFF, 0x1000),
+            (0x74, 0x00, 4, DEVICE_CFG_OFF, 0x1000),
         ];
         for (start, next, cfg_type, bar_off, len) in caps {
             let cap_len: u8 = if cfg_type == 2 { 20 } else { 16 };
-            if offset >= start && offset < start + cap_len {
-                let rel = offset - start;
-                let mut bytes = [0u8; 20];
-                bytes[0] = 9; // vendor-specific
-                bytes[1] = next;
-                bytes[2] = cap_len;
-                bytes[3] = cfg_type;
-                bytes[4] = 0; // BAR 0
-                bytes[8..12].copy_from_slice(&bar_off.to_le_bytes());
-                bytes[12..16].copy_from_slice(&len.to_le_bytes());
-                if cfg_type == 2 {
-                    bytes[16..20].copy_from_slice(&NOTIFY_MULTIPLIER.to_le_bytes());
-                }
-                let mut v = [0u8; 4];
-                v.copy_from_slice(&bytes[rel as usize..rel as usize + 4]);
-                return u32::from_le_bytes(v);
+            b[start] = 9; // vendor-specific
+            b[start + 1] = next;
+            b[start + 2] = cap_len;
+            b[start + 3] = cfg_type;
+            b[start + 4] = 0; // BAR 0
+            b[start + 8..start + 12].copy_from_slice(&bar_off.to_le_bytes());
+            b[start + 12..start + 16].copy_from_slice(&len.to_le_bytes());
+            if cfg_type == 2 {
+                b[start + 16..start + 20]
+                    .copy_from_slice(&NOTIFY_MULTIPLIER.to_le_bytes());
             }
         }
-        0
+        b
+    }
+
+    pub fn config_read(&self, offset: u8) -> u32 {
+        let b = self.config_bytes();
+        let o = (offset & 0xFC) as usize;
+        if o + 4 <= b.len() {
+            u32::from_le_bytes(b[o..o + 4].try_into().unwrap())
+        } else {
+            0
+        }
     }
 
     pub fn config_write(&mut self, offset: u8, value: u32) {

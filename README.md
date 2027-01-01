@@ -543,3 +543,11 @@ Log v0.17: _CRS/PCI enumerate qua, nhưng PCI INT A no GSI mọi slot,
 virtio_blk probe -22, modern capability bad len 0, partition chưa
 thấy. Sửa: _PRT dạng Method trả Package, thêm _CID PNP0A08 và
 _STA 0x0F, bus range 0..0, DWordMemory writable.
+
+### Capability chain byte-array (v0.19)
+
+Config space modern (gpu/input/vsock) dựng dạng byte-array 128
+byte: vendor/device, command/status caps, BAR, subsystem, cap
+pointer 0x40, IRQ/pin, 4 vendor capability common/notify/isr/
+device với len 16/20/16/16. Mọi đọc byte/word/dword cắt cùng
+mảng byte.
