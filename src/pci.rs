@@ -37,6 +37,18 @@ const BAR0_SIZE: u32 = 0x40; // 64 bytes of I/O space
 // advertise FLUSH only, keep the rest honest.
 const HOST_FEATURES: u32 = 1 << 9; // VIRTIO_BLK_F_FLUSH
 
+
+fn slice_read(bytes: &[u8], offset: u16, size: usize) -> u32 {
+    let o = offset as usize;
+    let mut v = 0u32;
+    for i in 0..size.min(4) {
+        if o + i < bytes.len() {
+            v |= (bytes[o + i] as u32) << (i * 8);
+        }
+    }
+    v
+}
+
 pub struct VirtioPciBlk {
     pub slot: u8,
     pub irq: u32,
@@ -122,27 +134,20 @@ impl VirtioPciBlk {
 
     /// I/O port read within BAR0. `mem` is guest RAM (for queue access).
     pub fn io_read(&mut self, offset: u16, size: usize) -> u32 {
-        let v: u32 = match offset {
-            0x00 => HOST_FEATURES,
-            0x04 => self.guest_features,
-            0x08 => self.queue_pfn,
-            0x0C => QUEUE_SIZE as u32,
-            0x0E => self.queue_select as u32,
-            0x12 => self.status as u32,
-            0x13 => {
-                let isr = self.isr;
-                self.isr = 0; // clear on read
-                isr as u32
-            }
-            0x14 => (self.blk.capacity_sectors & 0xFFFF_FFFF) as u32,
-            0x18 => (self.blk.capacity_sectors >> 32) as u32,
-            _ => 0,
-        };
-        match size {
-            1 => v & 0xFF,
-            2 => v & 0xFFFF,
-            _ => v,
+        let isr = self.isr;
+        if offset == 0x13 {
+            self.isr = 0;
         }
+        let mut b = [0u8; 64];
+        b[0x00..0x04].copy_from_slice(&HOST_FEATURES.to_le_bytes());
+        b[0x04..0x08].copy_from_slice(&self.guest_features.to_le_bytes());
+        b[0x08..0x0C].copy_from_slice(&self.queue_pfn.to_le_bytes());
+        b[0x0C..0x0E].copy_from_slice(&QUEUE_SIZE.to_le_bytes());
+        b[0x0E..0x10].copy_from_slice(&self.queue_select.to_le_bytes());
+        b[0x12] = self.status;
+        b[0x13] = isr;
+        b[0x14..0x1C].copy_from_slice(&self.blk.capacity_sectors.to_le_bytes());
+        slice_read(&b, offset, size)
     }
 
     /// I/O port write within BAR0. Returns true if an IRQ should be raised.
@@ -255,32 +260,22 @@ impl VirtioPciNet {
     }
 
     pub fn io_read(&mut self, offset: u16, size: usize) -> u32 {
-        let v: u32 = match offset {
-            0x00 => NET_HOST_FEATURES,
-            0x04 => self.guest_features,
-            0x08 => self.queue_pfns[self.queue_select.min(1) as usize],
-            0x0C => QUEUE_SIZE as u32,
-            0x0E => self.queue_select as u32,
-            0x12 => self.status as u32,
-            0x13 => {
-                let isr = self.isr;
-                self.isr = 0;
-                isr as u32
-            }
-            0x14 => u32::from_le_bytes([
-                self.net.mac[0],
-                self.net.mac[1],
-                self.net.mac[2],
-                self.net.mac[3],
-            ]),
-            0x18 => u32::from_le_bytes([self.net.mac[4], self.net.mac[5], 1, 0]), // mac + link up
-            _ => 0,
-        };
-        match size {
-            1 => v & 0xFF,
-            2 => v & 0xFFFF,
-            _ => v,
+        let isr = self.isr;
+        if offset == 0x13 {
+            self.isr = 0;
         }
+        let mut b = [0u8; 64];
+        b[0x00..0x04].copy_from_slice(&NET_HOST_FEATURES.to_le_bytes());
+        b[0x04..0x08].copy_from_slice(&self.guest_features.to_le_bytes());
+        b[0x08..0x0C]
+            .copy_from_slice(&self.queue_pfns[self.queue_select.min(1) as usize].to_le_bytes());
+        b[0x0C..0x0E].copy_from_slice(&QUEUE_SIZE.to_le_bytes());
+        b[0x0E..0x10].copy_from_slice(&self.queue_select.to_le_bytes());
+        b[0x12] = self.status;
+        b[0x13] = isr;
+        b[0x14..0x1A].copy_from_slice(&self.net.mac);
+        b[0x1A..0x1C].copy_from_slice(&1u16.to_le_bytes());
+        slice_read(&b, offset, size)
     }
 
     pub fn io_write(&mut self, offset: u16, value: u32, mem: &mut [u8]) -> bool {
@@ -531,27 +526,22 @@ impl VirtioPciConsole {
         }
     }
     pub fn io_read(&mut self, offset: u16, size: usize) -> u32 {
-        let v = match offset {
-            0x00 => 1, // VIRTIO_CONSOLE_F_SIZE
-            0x04 => self.guest_features,
-            0x08 => self.queue_pfns[self.queue_select.min(1) as usize],
-            0x0C => QUEUE_SIZE as u32,
-            0x0E => self.queue_select as u32,
-            0x12 => self.status as u32,
-            0x13 => {
-                let isr = self.isr;
-                self.isr = 0;
-                isr as u32
-            }
-            0x14 => 80, // cols
-            0x16 => 25, // rows (u16 at +2 handled by size masking reads)
-            _ => 0,
-        };
-        match size {
-            1 => v & 0xFF,
-            2 => v & 0xFFFF,
-            _ => v,
+        let isr = self.isr;
+        if offset == 0x13 {
+            self.isr = 0;
         }
+        let mut b = [0u8; 64];
+        b[0x00..0x04].copy_from_slice(&1u32.to_le_bytes());
+        b[0x04..0x08].copy_from_slice(&self.guest_features.to_le_bytes());
+        b[0x08..0x0C]
+            .copy_from_slice(&self.queue_pfns[self.queue_select.min(1) as usize].to_le_bytes());
+        b[0x0C..0x0E].copy_from_slice(&QUEUE_SIZE.to_le_bytes());
+        b[0x0E..0x10].copy_from_slice(&self.queue_select.to_le_bytes());
+        b[0x12] = self.status;
+        b[0x13] = isr;
+        b[0x14..0x16].copy_from_slice(&80u16.to_le_bytes());
+        b[0x16..0x18].copy_from_slice(&25u16.to_le_bytes());
+        slice_read(&b, offset, size)
     }
     pub fn io_write(&mut self, offset: u16, value: u32, mem: &mut [u8]) -> bool {
         match offset {

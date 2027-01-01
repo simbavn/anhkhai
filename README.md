@@ -557,3 +557,10 @@ mảng byte.
 Log v0.19 hết bad capability len nhưng _PRT vẫn no GSI. Nguyên
 nhân: PkgLength gói >=64 byte mã hoá sai nibble. Sửa đúng chuẩn
 ACPI: 4 bit thấp ở byte đầu, mỗi byte tiếp theo mang 8 bit kế.
+
+### Legacy config byte-array (v0.21)
+
+Log v0.20 hết no GSI, vda-vdd probe qua nhưng capacity 0.
+Kernel đọc config theo từng byte; io_read legacy blk/net/console
+dựng byte-array và cắt theo offset/size, capacity/MAC/cols/rows
+đúng mọi byte.
