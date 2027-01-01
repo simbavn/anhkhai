@@ -536,3 +536,10 @@ Log Actions v0.16: ACPI/IOAPIC/IRQ routing qua, nhưng
 `failed to parse _CRS error -5`, bus PCI không present, virtio
 không probe. Nguyên nhân: WordBusNumber thiếu byte type-specific
 flags. Sửa descriptor và khai bus range 0..255.
+
+### _PRT Method + _STA/_CID (v0.18)
+
+Log v0.17: _CRS/PCI enumerate qua, nhưng PCI INT A no GSI mọi slot,
+virtio_blk probe -22, modern capability bad len 0, partition chưa
+thấy. Sửa: _PRT dạng Method trả Package, thêm _CID PNP0A08 và
+_STA 0x0F, bus range 0..0, DWordMemory writable.

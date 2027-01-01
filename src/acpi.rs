@@ -231,9 +231,9 @@ fn crs_resources() -> Vec<u8> {
     r.push(0); // type-specific flags (missing byte broke _CRS parse)
     r.extend_from_slice(&0u16.to_le_bytes()); // granularity
     r.extend_from_slice(&0u16.to_le_bytes()); // min bus
-    r.extend_from_slice(&0xFFu16.to_le_bytes()); // max bus
+    r.extend_from_slice(&0u16.to_le_bytes()); // max bus
     r.extend_from_slice(&0u16.to_le_bytes()); // translation
-    r.extend_from_slice(&0x100u16.to_le_bytes()); // length
+    r.extend_from_slice(&1u16.to_le_bytes()); // length
     // DWordIO: 0x1000..0xFFFF (legacy virtio I/O BARs live at 0xC000+)
     r.push(0x87);
     r.extend_from_slice(&23u16.to_le_bytes());
@@ -250,7 +250,7 @@ fn crs_resources() -> Vec<u8> {
     r.extend_from_slice(&23u16.to_le_bytes());
     r.push(0); // resource type: memory
     r.push(0x0C);
-    r.push(0x00);
+    r.push(0x01); // type-specific: writable
     r.extend_from_slice(&0u32.to_le_bytes());
     r.extend_from_slice(&0xE000_0000u32.to_le_bytes());
     r.extend_from_slice(&0xEFFF_FFFFu32.to_le_bytes());
@@ -260,6 +260,24 @@ fn crs_resources() -> Vec<u8> {
     r.push(0x79);
     r.push(0);
     r
+}
+
+fn aml_method(name: &[u8; 4], body: &[u8]) -> Vec<u8> {
+    // MethodOp, PkgLength, NameString, MethodFlags(0 args), body
+    let mut inner = Vec::new();
+    inner.extend_from_slice(name);
+    inner.push(0);
+    inner.extend_from_slice(body);
+    let mut out = vec![0x14];
+    out.extend_from_slice(&aml_pkg_len(inner.len() + aml_pkg_len(inner.len() + 1).len()));
+    out.extend_from_slice(&inner);
+    out
+}
+
+fn aml_return(value: &[u8]) -> Vec<u8> {
+    let mut o = vec![0xA4];
+    o.extend_from_slice(value);
+    o
 }
 
 pub fn build_dsdt() -> Vec<u8> {
@@ -279,11 +297,13 @@ pub fn build_dsdt() -> Vec<u8> {
     let mut device_body = Vec::new();
     device_body.extend_from_slice(b"PCI0");
     device_body.extend_from_slice(&aml_name(b"_HID", &aml_string("PNP0A03")));
+    device_body.extend_from_slice(&aml_name(b"_CID", &aml_string("PNP0A08")));
+    device_body.extend_from_slice(&aml_method(b"_STA", &aml_return(&aml_int(0x0F))));
     device_body.extend_from_slice(&aml_name(b"_ADR", &aml_int(0)));
     device_body.extend_from_slice(&aml_name(b"_BBN", &aml_int(0)));
     device_body.extend_from_slice(&aml_name(b"_SEG", &aml_int(0)));
     device_body.extend_from_slice(&aml_name(b"_CRS", &aml_buffer(&crs_resources())));
-    device_body.extend_from_slice(&aml_name(b"_PRT", &prt));
+    device_body.extend_from_slice(&aml_method(b"_PRT", &aml_return(&prt)));
 
     let mut device = vec![0x5B, 0x82]; // DeviceOp (ext)
     device.extend_from_slice(&aml_pkg_len(
