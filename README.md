@@ -551,3 +551,9 @@ byte: vendor/device, command/status caps, BAR, subsystem, cap
 pointer 0x40, IRQ/pin, 4 vendor capability common/notify/isr/
 device với len 16/20/16/16. Mọi đọc byte/word/dword cắt cùng
 mảng byte.
+
+### Sửa AML PkgLength (v0.20)
+
+Log v0.19 hết bad capability len nhưng _PRT vẫn no GSI. Nguyên
+nhân: PkgLength gói >=64 byte mã hoá sai nibble. Sửa đúng chuẩn
+ACPI: 4 bit thấp ở byte đầu, mỗi byte tiếp theo mang 8 bit kế.

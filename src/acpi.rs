@@ -149,16 +149,25 @@ pub fn build_madt(cpus: u32) -> Vec<u8> {
 //   Name(_PRT, Package(){ Package(){0x0001FFFF,0,0,11} }) } }
 
 fn aml_pkg_len(len: usize) -> Vec<u8> {
-    // AML PkgLength encoding (length includes the PkgLength bytes).
+    // AML PkgLength: top 2 bits of first byte = follow-byte count,
+    // low 4 bits = least significant nibble of the length, each
+    // follow byte carries the next 8 bits.
     if len < 64 {
         vec![len as u8]
     } else if len < 4096 {
-        vec![0x40 | ((len >> 8) as u8 & 0x0F), (len & 0xFF) as u8]
+        vec![0x40 | (len as u8 & 0x0F), (len >> 4) as u8]
+    } else if len < 1_048_576 {
+        vec![
+            0x80 | (len as u8 & 0x0F),
+            (len >> 4) as u8,
+            (len >> 12) as u8,
+        ]
     } else {
         vec![
-            0x80 | ((len >> 16) as u8 & 0x0F),
-            ((len >> 8) & 0xFF) as u8,
-            (len & 0xFF) as u8,
+            0xC0 | (len as u8 & 0x0F),
+            (len >> 4) as u8,
+            (len >> 12) as u8,
+            (len >> 20) as u8,
         ]
     }
 }
