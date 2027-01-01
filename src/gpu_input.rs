@@ -431,14 +431,14 @@ impl ModernDevice {
         let v: u32 = if offset < NOTIFY_OFF {
             // common configuration
             match offset {
-                0x00 => {
+                0x04 => {
                     if self.device_feature_select == 0 {
                         self.device_features as u32
                     } else {
                         (self.device_features >> 32) as u32
                     }
                 }
-                0x08 => {
+                0x0C => {
                     if self.driver_feature_select == 0 {
                         self.driver_features as u32
                     } else {
@@ -516,9 +516,9 @@ impl ModernDevice {
     pub fn mmio_write(&mut self, offset: u32, value: u32, mem: &mut [u8]) -> bool {
         if offset < NOTIFY_OFF {
             match offset {
-                0x04 => self.device_feature_select = value,
-                0x0C => self.driver_feature_select = value,
-                0x08 => {
+                0x00 => self.device_feature_select = value,
+                0x08 => self.driver_feature_select = value,
+                0x0C => {
                     if self.driver_feature_select == 0 {
                         self.driver_features =
                             (self.driver_features & !0xFFFF_FFFF) | value as u64;
@@ -874,10 +874,10 @@ mod tests {
         assert_eq!((cap0 >> 8) & 0xFF, 0x50);
         assert_eq!((cap0 >> 24) & 0xFF, 1); // cfg_type common
         // Feature negotiation: VERSION_1.
-        dev.mmio_write(0x04, 1, mem); // device_feature_select = 1
-        assert_eq!(dev.mmio_read(0x00, 4), 1); // bit 32
-        dev.mmio_write(0x0C, 1, mem);
+        dev.mmio_write(0x00, 1, mem); // device_feature_select = 1
+        assert_eq!(dev.mmio_read(0x04, 4), 1); // bit 32
         dev.mmio_write(0x08, 1, mem);
+        dev.mmio_write(0x0C, 1, mem);
         dev.mmio_write(0x14, 1 | 2 | 8, mem); // ACK|DRIVER|FEATURES_OK
     }
 
@@ -1049,8 +1049,8 @@ mod tests {
         dev.mmio_write(0x14, 1 | 2 | 8 | 4, &mut mem);
         assert_eq!(dev.mmio_read(DEVICE_CFG_OFF + 0x0C, 4), 1); // num_capsets
         // VIRGL feature bit advertised
-        dev.mmio_write(0x04, 0, &mut mem);
-        assert_eq!(dev.mmio_read(0x00, 4) & 1, 1);
+        dev.mmio_write(0x00, 0, &mut mem);
+        assert_eq!(dev.mmio_read(0x04, 4) & 1, 1);
 
         let q = VirtQueue::new(128, 0x1_0000);
         let mut avail = 0u16;

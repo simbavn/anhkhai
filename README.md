@@ -564,3 +564,10 @@ Log v0.20 hết no GSI, vda-vdd probe qua nhưng capacity 0.
 Kernel đọc config theo từng byte; io_read legacy blk/net/console
 dựng byte-array và cắt theo offset/size, capacity/MAC/cols/rows
 đúng mọi byte.
+
+### Common config offset chuẩn virtio (v0.22)
+
+Log v0.21 capacity/partition đúng, vsock thiếu VERSION_1.
+Offset common config sửa đúng chuẩn: device_feature_select
+0x00, device_feature 0x04, driver_feature_select 0x08,
+driver_feature 0x0C.
