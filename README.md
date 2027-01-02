@@ -608,3 +608,8 @@ Run #20: /metadata mount, super/vbmeta đọc thật, reboot lặng
 4.286s trước logical partitions, reset port 0x71. Model CMOS
 index 0x70=0x0F + OUT 0x71 = guest reset. Thêm
 androidboot.verifiedbootstate=green.
+
+### veritymode disabled (v0.29)
+
+Run #21 reset CMOS thoát đúng, logical partitions vẫn kẹt.
+Thêm androidboot.veritymode=disabled.
