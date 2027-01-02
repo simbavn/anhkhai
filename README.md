@@ -613,3 +613,8 @@ androidboot.verifiedbootstate=green.
 
 Run #21 reset CMOS thoát đúng, logical partitions vẫn kẹt.
 Thêm androidboot.veritymode=disabled.
+
+### slot suffix (v0.30)
+
+Super geometry magic gDla đúng sector 4104. Thêm
+androidboot.slot_suffix=_a, force_normal_boot=1.
