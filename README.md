@@ -601,3 +601,10 @@ tail log, exit code thật, commit log vào logs/.
 
 [blk-req] kèm slot, bảng slot-đĩa in đầu log, .gitignore
 ngoại lệ logs/, workflow git add -f logs/.
+
+### Reset CMOS + logical partitions (v0.28)
+
+Run #20: /metadata mount, super/vbmeta đọc thật, reboot lặng
+4.286s trước logical partitions, reset port 0x71. Model CMOS
+index 0x70=0x0F + OUT 0x71 = guest reset. Thêm
+androidboot.verifiedbootstate=green.

@@ -744,6 +744,7 @@ mod kvm {
             let mut first_io_logged = 0u32;
             let mut guest_reset = false;
             let mut unknown_ports = std::collections::HashSet::new();
+            let mut cmos_index: u32 = 0;
             let result = (|| -> io::Result<()> {
                 for _ in 0..2_000_000u64 {
                     if unsafe { ffi::ioctl(vcpu_fd, KVM_RUN, 0) } < 0 {
@@ -804,8 +805,11 @@ mod kvm {
                                         }
                                     } else if port == 0xE9 {
                                         serial.output.push(val as u8);
+                                    } else if port == 0x70 {
+                                        cmos_index = val & 0x7F;
                                     } else if (port == 0xCF9 && val & 0x04 != 0)
                                         || (port == 0x64 && val == 0xFE)
+                                        || (port == 0x71 && cmos_index == 0x0F)
                                     {
                                         eprintln!(
                                             "[kvm] guest reset via port {port:#x} val={val:#x}"
