@@ -742,6 +742,8 @@ mod kvm {
                 });
             }
             let mut first_io_logged = 0u32;
+            let mut guest_reset = false;
+            let mut unknown_ports = std::collections::HashSet::new();
             let result = (|| -> io::Result<()> {
                 for _ in 0..2_000_000u64 {
                     if unsafe { ffi::ioctl(vcpu_fd, KVM_RUN, 0) } < 0 {
@@ -802,6 +804,15 @@ mod kvm {
                                         }
                                     } else if port == 0xE9 {
                                         serial.output.push(val as u8);
+                                    } else if (port == 0xCF9 && val & 0x04 != 0)
+                                        || (port == 0x64 && val == 0xFE)
+                                    {
+                                        eprintln!(
+                                            "[kvm] guest reset via port {port:#x} val={val:#x}"
+                                        );
+                                        guest_reset = true;
+                                    } else if unknown_ports.insert(port) {
+                                        eprintln!("[io] unknown OUT port={port:#x} val={val:#x}");
                                     }
                                 } else {
                                     // IN
@@ -842,6 +853,9 @@ mod kvm {
                                 eprintln!(
                                     "[io] dir={direction} port={port:#x} size={size} count={count}"
                                 );
+                            }
+                            if guest_reset {
+                                break;
                             }
                             if serial.output.len() > printed {
                                 print!(

@@ -590,3 +590,9 @@ VM shutdown exit log rõ reason.
 Log v0.24 chỉ GPT scan rồi reboot lặng. Thêm
 androidboot.boot_devices=pci0000:00/0000:00:06.0 (slot
 metadata) để init tìm boot device/by-name.
+
+### Rà chéo v0.25 (v0.26)
+
+boot_devices đủ slot 01/02/03/06; guest reset 0xCF9 bit2 /
+0x64=0xFE log + break, IO port lạ log một lần; workflow in
+tail log, exit code thật, commit log vào logs/.
