@@ -1,4 +1,5 @@
 #!/bin/sh
+echo "[slot-disk] slot1=system(vda vbmeta+super) slot2=vendor(vdb) slot3=userdata(vdc) slot6=encryptionkey/metadata(vdd)"
 # Boot the Google android-35 google_apis x86_64 image (Clash of Clans path).
 set -eu
 cd "$(dirname "$0")/.."

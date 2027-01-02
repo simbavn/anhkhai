@@ -126,6 +126,7 @@ pub struct VirtioBlk {
     pub capacity_sectors: u64,
     pub queue: VirtQueue,
     pub requests: u64,
+    pub slot: u8,
 }
 
 impl VirtioBlk {
@@ -140,6 +141,7 @@ impl VirtioBlk {
             capacity_sectors: len / 512,
             queue,
             requests: 0,
+            slot: 0,
         })
     }
 
@@ -230,8 +232,8 @@ impl VirtioBlk {
         }
         let total_len: u32 = data_descs.iter().map(|d| d.len).sum();
         eprintln!(
-            "[blk-req] type={} sector={} len={} status={}",
-            ty, sector, total_len, status
+            "[blk-req] slot={} type={} sector={} len={} status={}",
+            self.slot, ty, sector, total_len, status
         );
         written
     }

@@ -69,7 +69,8 @@ impl VirtioPciBlk {
     }
 
     pub fn open_at(path: &Path, slot: u8, irq: u32) -> std::io::Result<VirtioPciBlk> {
-        let blk = VirtioBlk::open(path, VirtQueue::new(QUEUE_SIZE, 0))?;
+        let mut blk = VirtioBlk::open(path, VirtQueue::new(QUEUE_SIZE, 0))?;
+        blk.slot = slot;
         Ok(VirtioPciBlk {
             slot,
             irq,

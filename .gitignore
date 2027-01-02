@@ -1,4 +1,2 @@
-/target
-/images
 boot-*.log
 !logs/boot-*.log

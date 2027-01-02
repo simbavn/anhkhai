@@ -596,3 +596,8 @@ metadata) để init tìm boot device/by-name.
 boot_devices đủ slot 01/02/03/06; guest reset 0xCF9 bit2 /
 0x64=0xFE log + break, IO port lạ log một lần; workflow in
 tail log, exit code thật, commit log vào logs/.
+
+### Log blk slot (v0.27)
+
+[blk-req] kèm slot, bảng slot-đĩa in đầu log, .gitignore
+ngoại lệ logs/, workflow git add -f logs/.
