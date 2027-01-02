@@ -1,0 +1,785 @@
+android-rust-emu MVP
+config: RAM 4096 MiB | vCPUs 1 | display 1080x2400 (framebuffer 9.9 MiB)
+guest RAM: mmap 4.0 GiB ok (checksum 0xb9d103fd6854a325)
+framebuffer: 1080x2400 RGBA8888 allocated+painted (sum 0x0027792134dc0000)
+input: touch event queue OK (8 evdev events generated)
+kernel: images/google-35/x86_64/kernel-ranchu — Linux bzImage kernel (19.4 MiB)
+virtio-blk (PCI 00:01.0, IRQ 11): images/google-35/x86_64/system.img capacity 6985728 sectors (3.3 GiB)
+virtio-blk (PCI 00:02.0, IRQ 6): images/google-35/x86_64/vendor.img capacity 227328 sectors (111.0 MiB)
+virtio-blk (PCI 00:03.0, IRQ 7): images/google-35/userdata.img capacity 16777216 sectors (8.0 GiB)
+virtio-blk (PCI 00:06.0, IRQ 8): images/google-35/x86_64/encryptionkey.img capacity 36864 sectors (18.0 MiB)
+kernel: images/google-35/x86_64/kernel-ranchu (19.4 MiB)
+bzImage header: boot protocol 2.15, setup 31 sectors, syssize 19881 KiB, code32_start 0x100000, initrd_addr_max 0x7fffffff, alignment 0x200000, relocatable=true, xloadflags 0x0023, cmdline_size 2047, payload 708+20323256 bytes, pref_address 0x1000000, init_size 47628 KiB
+initrd: images/google-35/x86_64/ramdisk.img (2.1 MiB)
+boot plan: kernel @0x1000000, boot_params @0x10000, cmdline @0x20000, initrd @0x7fdf1000 (2154591 bytes), GDT @0x500, stack @0x8f000, entry RIP 0x1000000
+cmdline: "8250.nr_uarts=1 clocksource=pit console=ttyS0,115200 earlyprintk=serial,0x3f8,115200 loglevel=8 nokaslr androidboot.hardware=ranchu androidboot.selinux=permissive androidboot.qemu=1 androidboot.init_fatal_panic=true androidboot.verifiedbootstate=green androidboot.veritymode=disabled androidboot.boot_devices=pci0000:00/0000:00:01.0,pci0000:00/0000:00:02.0,pci0000:00/0000:00:03.0,pci0000:00/0000:00:06.0"
+loaded+verified: kernel protected-mode image @ 0x1000000 (64 bytes checked)
+loaded+verified: boot_params zero page @ 0x10000 (512 bytes checked)
+loaded+verified: cmdline @ 0x20000 (405 bytes checked)
+loaded+verified: initrd @ 0x7fdf1000 (64 bytes checked)
+loaded+verified: GDT @ 0x500 (40 bytes checked)
+loaded+verified: RSDP table @ 0xe0000 (36 bytes)
+loaded+verified: XSDT table @ 0xe1000 (52 bytes)
+loaded+verified: FADT table @ 0xe2000 (276 bytes)
+loaded+verified: MADT table @ 0xe3000 (80 bytes)
+loaded+verified: DSDT table @ 0xe4000 (321 bytes)
+loaded+verified: MP config table @ 0xe8000 (192 bytes)
+loaded+verified: MP float table @ 0xf0000 (16 bytes)
+virtio-blk PCI 00:01.0 IRQ 11: images/google-35/x86_64/system.img (6985728 sectors)
+virtio-blk PCI 00:02.0 IRQ 6: images/google-35/x86_64/vendor.img (227328 sectors)
+virtio-blk PCI 00:03.0 IRQ 7: images/google-35/userdata.img (16777216 sectors)
+virtio-blk PCI 00:06.0 IRQ 8: images/google-35/x86_64/encryptionkey.img (36864 sectors)
+virtio-gpu PCI 00:08.0 IRQ 12: 1080x2400 2D scanout + gfxstream capset plumbing (no host renderer)
+virtio-input PCI 00:09.0 IRQ 5: touch/mouse/key event queue
+virtio-rng PCI 00:10.0 IRQ 15, virtio-console PCI 00:11.0 IRQ 3,              virtio-vsock PCI 00:12.0 IRQ 14 (guest CID 3)
+virtio-net PCI 00:07.0 IRQ 10: MAC 52:54:00:12:34:56 (user-net NAT 10.0.2.15/24 gw 10.0.2.2 dns 10.0.2.3 backend)
+KVM: /dev/kvm available, API version 12 — booting kernel
+[kvm] RAM split: 0..0xe0000000 + 0x100000000..0x120000000, MMIO hole unmapped
+[kvm] CPUID set from host-supported set
+[io] dir=1 port=0x3fb size=1 count=1
+[io] dir=1 port=0x3f9 size=1 count=1
+[io] dir=1 port=0x3fa size=1 count=1
+[io] dir=1 port=0x3fc size=1 count=1
+[io] dir=0 port=0x3fb size=1 count=1
+[io] dir=1 port=0x3fb size=1 count=1
+[io] dir=1 port=0x3f8 size=1 count=1
+[io] dir=1 port=0x3f9 size=1 count=1
+[io] dir=1 port=0x3fb size=1 count=1
+[io] dir=0 port=0x3fd size=1 count=1
+[io] dir=1 port=0x3f8 size=1 count=1
+N[io] dir=0 port=0x3fd size=1 count=1
+[io] dir=1 port=0x3f8 size=1 count=1
+o[io] dir=0 port=0x3fd size=1 count=1
+[io] dir=1 port=0x3f8 size=1 count=1
+ [io] dir=0 port=0x3fd size=1 count=1
+[io] dir=1 port=0x3f8 size=1 count=1
+E[io] dir=0 port=0x3fd size=1 count=1
+[io] dir=1 port=0x3f8 size=1 count=1
+F[io] dir=0 port=0x3fd size=1 count=1
+I environment detected.
+early console in extract_kernel
+input_data: 0x0000000002ae02c4
+input_len: 0x0000000001361bb8
+output: 0x0000000001000000
+output_len: 0x0000000002df3b84
+kernel_total_size: 0x0000000002a2c000
+needed_size: 0x0000000002e00000
+trampoline_32bit: 0x0000000000000000
+
+
+KASLR disabled: 'nokaslr' on cmdline.
+
+
+Decompressing Linux... Parsing ELF... No relocation needed... done.
+Booting the kernel (entry_offset: 0x0000000000000000).
+[    0.000000] Linux version 6.6.50-android15-8-g8adecb593e9b-ab12525588 (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Fri Oct 18 23:59:20 UTC 2024
+[    0.000000] Command line: 8250.nr_uarts=1 clocksource=pit console=ttyS0,115200 earlyprintk=serial,0x3f8,115200 loglevel=8 nokaslr androidboot.hardware=ranchu androidboot.selinux=permissive androidboot.qemu=1 androidboot.init_fatal_panic=true androidboot.verifiedbootstate=green androidboot.veritymode=disabled androidboot.boot_devices=pci0000:00/0000:00:01.0,pci0000:00/0000:00:02.0,pci0000:00/0000:00:03.0,pci0000:00/0000:00:06.0
+[    0.000000] [Firmware Bug]: TSC doesn't count with P0 frequency!
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff] usable
+[    0.000000] BIOS-e820: [mem 0x000000000009fc00-0x00000000000fffff] reserved
+[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x00000000dfffffff] usable
+[    0.000000] BIOS-e820: [mem 0x00000000e0000000-0x00000000ffffffff] reserved
+[    0.000000] stackdepot: disabled
+[    0.000000] printk: bootconsole [earlyser0] enabled
+[    0.000000] NX (Execute Disable) protection: active
+[    0.000000] APIC: Static calls initialized
+[    0.000000] DMI not present or invalid.
+[    0.000000] Hypervisor detected: KVM
+[    0.000000] kvm-clock: Using msrs 4b564d01 and 4b564d00
+[    0.000001] kvm-clock: using sched offset of 215772102 cycles
+[    0.002689] clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.010410] tsc: Detected 2445.424 MHz processor
+[    0.013392] e820: update [mem 0x00000000-0x00000fff] usable ==> reserved
+[    0.016783] e820: remove [mem 0x000a0000-0x000fffff] usable
+[    0.019662] last_pfn = 0xe0000 max_arch_pfn = 0x400000000
+[    0.022526] MTRRs disabled by BIOS
+[    0.024154] x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+[    0.027843] found SMP MP-table at [mem 0x000f0000-0x000f000f]
+[    0.031142] Using GB pages for direct mapping
+[    0.033453] RAMDISK: [mem 0x7fdf1000-0x7fffffff]
+[    0.035880] ACPI: Early table checksum verification disabled
+[    0.038683] ACPI: RSDP 0x00000000000E0000 000024 (v02 RUSTVM)
+[    0.041518] ACPI: XSDT 0x00000000000E1000 000034 (v01 RUSTVM ANDRDEMU 00000001 RUST 00000001)
+[    0.045708] ACPI: FACP 0x00000000000E2000 000114 (v06 RUSTVM ANDRDEMU 00000001 RUST 00000001)
+[    0.049924] ACPI: DSDT 0x00000000000E4000 000141 (v02 RUSTVM ANDRDEMU 00000001 RUST 00000001)
+[    0.054120] ACPI: APIC 0x00000000000E3000 000050 (v05 RUSTVM ANDRDEMU 00000001 RUST 00000001)
+[    0.058335] ACPI: Reserving FACP table memory at [mem 0xe2000-0xe2113]
+[    0.061536] ACPI: Reserving DSDT table memory at [mem 0xe4000-0xe4140]
+[    0.064705] ACPI: Reserving APIC table memory at [mem 0xe3000-0xe304f]
+[    0.068276] Zone ranges:
+[    0.069520]   DMA32    [mem 0x0000000000001000-0x00000000dfffffff]
+[    0.072554]   Normal   empty
+[    0.073996] Movable zone start for each node
+[    0.076126] NoSplit zone start for each node
+[    0.078242] NoMerge zone start for each node
+[    0.080357] Early memory node ranges
+[    0.082122]   node   0: [mem 0x0000000000001000-0x000000000009efff]
+[    0.085015]   node   0: [mem 0x0000000000100000-0x00000000dfffffff]
+[    0.087774] Initmem setup node 0 [mem 0x0000000000001000-0x00000000dfffffff]
+[    0.091279] On node 0, zone DMA32: 1 pages in unavailable ranges
+[    0.230985] On node 0, zone DMA32: 97 pages in unavailable ranges
+[    0.235501] ACPI: LAPIC_NMI (acpi_id[0xff] high edge lint[0x1])
+[    0.240905] IOAPIC[0]: apic_id 0, version 17, address 0xfec00000, GSI 0-23
+[    0.244550] ACPI: INT_SRC_OVR (bus 0 bus_irq 0 global_irq 2 dfl dfl)
+[    0.247780] ACPI: Using ACPI (MADT) for SMP configuration information
+[    0.251173] TSC deadline timer available
+[    0.253129] smpboot: Allowing 1 CPUs, 0 hotplug CPUs
+[    0.255829] kvm-guest: APIC: eoi() replaced with kvm_guest_apic_eoi_write()
+[    0.259413] PM: hibernation: Registered nosave memory: [mem 0x00000000-0x00000fff]
+[    0.263402] PM: hibernation: Registered nosave memory: [mem 0x0009f000-0x0009ffff]
+[    0.267165] PM: hibernation: Registered nosave memory: [mem 0x000a0000-0x000fffff]
+[    0.271056] Cannot find an available gap in the 32-bit address range
+[    0.274233] PCI devices with unassigned 32-bit BARs may not work!
+[    0.277369] [mem 0xe0100000-0xe04fffff] available for PCI devices
+[    0.280394] Booting paravirtualized kernel on KVM
+[    0.282764] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645519600211568 ns
+[    0.288129] 'bootconfig' found on command line, but no bootconfig found
+[    0.291480] setup_percpu: NR_CPUS:32 nr_cpumask_bits:1 nr_cpu_ids:1 nr_node_ids:1
+[    0.300290] percpu: Embedded 56 pages/cpu s192488 r8192 d28696 u2097152
+[    0.303642] pcpu-alloc: s192488 r8192 d28696 u2097152 alloc=1*2097152
+[    0.306830] pcpu-alloc: [0] 0 
+[    0.308450] Kernel command line: console=ttynull stack_depot_disable=on cgroup_disable=pressure bootconfig 8250.nr_uarts=1 clocksource=pit console=ttyS0,115200 earlyprintk=serial,0x3f8,115200 loglevel=8 nokaslr androidboot.hardware=ranchu androidboot.selinux=permissive androidboot.qemu=1 androidboot.init_fatal_panic=true androidboot.verifiedbootstate=green androidboot.veritymode=disabled androidboot.boot_devices=pci0000:00/0000:00:01.0,pci0000:00/0000:00:02.0,pci0000:00/0000:00:03.0,pci0000:00/0000:00:06.0
+[    0.329562] cgroup: Disabling pressure control group feature
+[    0.332190] Unknown kernel command line parameters "nokaslr", will be passed to user space.
+[    0.335426] random: crng init done
+[    0.346701] Dentry cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+[    0.354723] Inode-cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.357769] Built 1 zonelists, mobility grouping on.  Total pages: 902912
+[    0.361923] mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+[    0.371333] Memory: 3559208K/3669624K available (22528K kernel code, 2120K rwdata, 13884K rodata, 2948K init, 872K bss, 110160K reserved, 0K cma-reserved)
+[    0.377047] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+Poking KASLR using RDRAND RDTSC...
+[    0.382744] rcu: Preemptible hierarchical RCU implementation.
+[    0.385778] rcu: 	RCU event tracing is enabled.
+[    0.388062] rcu: 	RCU restricting CPUs from NR_CPUS=32 to nr_cpu_ids=1.
+[    0.391346] rcu: 	RCU priority boosting: priority 1 delay 500 ms.
+[    0.394546] 	Trampoline variant of Tasks RCU enabled.
+[    0.397090] 	Tracing variant of Tasks RCU enabled.
+[    0.399537] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.402742] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+[    0.407077] NR_IRQS: 4352, nr_irqs: 256, preallocated irqs: 0
+[    0.409374] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.412122] kfence: initialized - using 524288 bytes for 63 objects at 0x(____ptrval____)-0x(____ptrval____)
+[    0.416168] printk: console [ttyS0] enabled
+[    0.416168] printk: console [ttyS0] enabled
+[    0.420494] printk: bootconsole [earlyser0] disabled
+[    0.420494] printk: bootconsole [earlyser0] disabled
+[    0.424523] ACPI: Core revision 20230628
+[    0.426285] APIC: Switch to symmetric I/O mode setup
+[    0.429010] x2apic enabled
+[    0.430931] APIC: Switched APIC routing to: physical x2apic
+[    0.433484] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x233fd5e8294, max_idle_ns: 440795237246 ns
+[    0.437667] Calibrating delay loop (skipped) preset value.. 4890.84 BogoMIPS (lpj=9781696)
+[    0.441664] x86/cpu: User Mode Instruction Prevention (UMIP) activated
+[    0.441664] Last level iTLB entries: 4KB 512, 2MB 512, 4MB 256
+[    0.441664] Last level dTLB entries: 4KB 2048, 2MB 2048, 4MB 1024, 1GB 0
+[    0.441664] Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+[    0.441664] Spectre V2 : Mitigation: Retpolines
+[    0.441664] Spectre V2 : Spectre v2 / SpectreRSB mitigation: Filling RSB on context switch
+[    0.441664] Spectre V2 : Spectre v2 / SpectreRSB : Filling RSB on VMEXIT
+[    0.441664] Speculative Store Bypass: Vulnerable
+[    0.441664] Speculative Return Stack Overflow: IBPB-extending microcode not applied!
+[    0.441664] Speculative Return Stack Overflow: WARNING: See https://kernel.org/doc/html/latest/admin-guide/hw-vuln/srso.html for mitigation options.
+[    0.441664] Speculative Return Stack Overflow: Vulnerable: Safe RET, no microcode
+[    0.441664] x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+[    0.441664] x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+[    0.441664] x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+[    0.441664] x86/fpu: Supporting XSAVE feature 0x800: 'Control-flow User registers'
+[    0.441664] x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+[    0.441664] x86/fpu: xstate_offset[11]:  832, xstate_sizes[11]:   16
+[    0.441664] x86/fpu: Enabled xstate features 0x807, context size is 848 bytes, using 'compacted' format.
+[    0.441664] SMP alternatives: Using kCFI
+[    0.441664] Freeing SMP alternatives memory: 52K
+[    0.441664] pid_max: default: 32768 minimum: 301
+[    0.441664] LSM: initializing lsm=capability,selinux,bpf,integrity
+[    0.441664] SELinux:  Initializing.
+[    0.441664] LSM support for eBPF active
+[    0.441664] Mount-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.441664] Mountpoint-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.441664] smpboot: CPU0: AMD 19/01 (family: 0x19, model: 0x1, stepping: 0x1)
+[    0.441792] RCU Tasks: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1.
+[    0.445175] RCU Tasks Trace: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1.
+[    0.445776] Performance Events: PMU not available due to virtualization, using software events only.
+[    0.449813] signal: max sigframe size: 1776
+[    0.452469] rcu: Hierarchical SRCU implementation.
+[    0.453674] rcu: 	Max phase no-delay instances is 1000.
+[    0.460342] dyndbg: Ignore empty _ddebug table in a CONFIG_DYNAMIC_DEBUG_CORE build
+[    0.461904] smp: Bringing up secondary CPUs ...
+[    0.464227] smp: Brought up 1 node, 1 CPU
+[    0.465682] smpboot: Max logical packages: 1
+[    0.468044] smpboot: Total of 1 processors activated (4890.84 BogoMIPS)
+[    0.470415] x86/mm: Memory block size: 128MB
+[    0.474281] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.477740] futex hash table entries: 256 (order: 2, 16384 bytes, linear)
+[    0.488352] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.490017] audit: initializing netlink subsys (disabled)
+[    0.492925] audit: type=2000 audit(1798891014.286:1): state=initialized audit_enabled=0 res=1
+[    0.493916] thermal_sys: Registered thermal governor 'bang_bang'
+[    0.493918] thermal_sys: Registered thermal governor 'step_wise'
+[    0.496982] thermal_sys: Registered thermal governor 'user_space'
+[    0.497730] cpuidle: using governor menu
+[io] unknown OUT port=0xcfb val=0x1
+[    0.504722] PCI: Using configuration type 1 for base access
+[    0.505672] PCI: Using configuration type 1 for extended access
+[    0.509267] kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+[    0.514345] cryptd: max_cpu_qlen set to 1000
+[    0.521424] ACPI: Added _OSI(Module Device)
+[    0.521674] ACPI: Added _OSI(Processor Device)
+[    0.524106] ACPI: Added _OSI(3.0 _SCP Extensions)
+[    0.525673] ACPI: Added _OSI(Processor Aggregator Device)
+[    0.528732] ACPI: 1 ACPI AML tables successfully acquired and loaded
+[    0.529757] ACPI: _OSC evaluated successfully for all CPUs
+[    0.532751] ACPI: Interpreter enabled
+[    0.533678] ACPI: PM: (supports S0)
+[    0.535495] ACPI: Using IOAPIC for interrupt routing
+[    0.537693] PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+[    0.541674] PCI: Using E820 reservations for host bridge windows
+[    0.545291] ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00])
+[    0.545679] acpi PNP0A03:00: _OSC: OS supports [ExtendedConfig ASPM ClockPM Segments MSI HPX-Type3]
+[    0.549780] PCI host bridge to bus 0000:00
+[    0.552020] pci_bus 0000:00: root bus resource [io  0x1000-0xffff window]
+[    0.553673] pci_bus 0000:00: root bus resource [mem 0xe0000000-0xefffffff window]
+[    0.557674] pci_bus 0000:00: root bus resource [bus 00]
+[    0.561178] pci 0000:00:00.0: [8086:1237] type 00 class 0x060000
+[    0.563277] pci 0000:00:01.0: [1af4:1001] type 00 class 0x010000
+[    0.566085] pci 0000:00:01.0: reg 0x10: [io  0xc040-0xc07f]
+[    0.571229] pci 0000:00:02.0: [1af4:1001] type 00 class 0x010000
+[    0.574082] pci 0000:00:02.0: reg 0x10: [io  0xc080-0xc0bf]
+[    0.579199] pci 0000:00:03.0: [1af4:1001] type 00 class 0x010000
+[    0.582105] pci 0000:00:03.0: reg 0x10: [io  0xc0c0-0xc0ff]
+[    0.587286] pci 0000:00:06.0: [1af4:1001] type 00 class 0x010000
+[    0.590104] pci 0000:00:06.0: reg 0x10: [io  0xc180-0xc1bf]
+[    0.595673] pci 0000:00:07.0: [1af4:1000] type 00 class 0x020000
+[    0.598095] pci 0000:00:07.0: reg 0x10: [io  0xc1c0-0xc1ff]
+[    0.603291] pci 0000:00:08.0: [1af4:1050] type 00 class 0x000300
+[    0.606090] pci 0000:00:08.0: reg 0x10: [mem 0xe1000000-0xe100ffff]
+[    0.612589] pci 0000:00:09.0: [1af4:1052] type 00 class 0x000900
+[    0.614101] pci 0000:00:09.0: reg 0x10: [mem 0xe1010000-0xe101ffff]
+[    0.620365] pci 0000:00:0a.0: [1af4:1005] type 00 class 0xff0000
+[    0.622061] pci 0000:00:0a.0: reg 0x10: [io  0xc280-0xc2bf]
+[    0.627025] pci 0000:00:0b.0: [1af4:1003] type 00 class 0x070000
+[    0.630082] pci 0000:00:0b.0: reg 0x10: [io  0xc2c0-0xc2ff]
+[    0.635250] pci 0000:00:0c.0: [1af4:1053] type 00 class 0x00ff00
+[    0.638091] pci 0000:00:0c.0: reg 0x10: [mem 0xe1020000-0xe102ffff]
+[    0.644710] pci_bus 0000:00: on NUMA node 0
+[    0.645864] iommu: Default domain type: Translated
+[    0.648330] iommu: DMA domain TLB invalidation policy: lazy mode
+[    0.649985] SCSI subsystem initialized
+[    0.652104] ACPI: bus type USB registered
+[    0.653700] usbcore: registered new interface driver usbfs
+[    0.656715] usbcore: registered new interface driver hub
+[    0.657687] usbcore: registered new device driver usb
+[    0.660601] mc: Linux media interface: v0.10
+[    0.661694] videodev: Linux video capture interface: v2.00
+[    0.664747] EDAC MC: Ver: 3.0.0
+[    0.666819] Advanced Linux Sound Architecture Driver Initialized.
+[    0.670080] PCI: Using ACPI for IRQ routing
+[    0.672374] PCI: pci_cache_line_size set to 64 bytes
+[    0.674401] e820: reserve RAM buffer [mem 0x0009fc00-0x0009ffff]
+[    0.676885] vgaarb: loaded
+[    0.678050] clocksource: Switched to clocksource kvm-clock
+[    0.681312] VFS: Disk quotas dquot_6.6.0
+[    0.683098] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    0.687985] pnp: PnP ACPI init
+[    0.689681] pnp: PnP ACPI: found 0 devices
+[    0.692257] NET: Registered PF_INET protocol family
+[    0.696431] IP idents hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.701317] tcp_listen_portaddr_hash hash table entries: 2048 (order: 3, 32768 bytes, linear)
+[    0.706901] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.711955] TCP established hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.719398] TCP bind hash table entries: 32768 (order: 8, 1048576 bytes, linear)
+[    0.723444] TCP: Hash tables configured (established 32768 bind 32768)
+[    0.727295] UDP hash table entries: 2048 (order: 4, 65536 bytes, linear)
+[    0.730308] UDP-Lite hash table entries: 2048 (order: 4, 65536 bytes, linear)
+[    0.733259] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.735610] NET: Registered PF_XDP protocol family
+[    0.737604] pci_bus 0000:00: resource 4 [io  0x1000-0xffff window]
+[    0.740207] pci_bus 0000:00: resource 5 [mem 0xe0000000-0xefffffff window]
+[    0.743917] pci 0000:00:00.0: Limiting direct PCI/PCI transfers
+[    0.747835] PCI: CLS 0 bytes, default 64
+[    0.750667] Trying to unpack rootfs image as initramfs...
+[    0.753859] kvm_intel: VMX not supported by CPU 0
+[    0.756693] kvm_amd: TSC scaling supported
+[    0.766452] kvm_amd: Nested Virtualization enabled
+[    0.769243] kvm_amd: Nested Paging enabled
+[    0.778562] kvm_amd: Virtual VMLOAD VMSAVE supported
+[    0.781377] kvm_amd: PMU virtualization is disabled
+[    0.791444] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x233fd5e8294, max_idle_ns: 440795237246 ns
+[    0.809649] clocksource: Switched to clocksource tsc
+[    0.812709] platform rtc_cmos: registered platform RTC device (no PNP device found)
+[    0.819595] Freeing initrd memory: 2108K
+[    0.822445] Initialise system trusted keyrings
+[    0.825237] workingset: timestamp_bits=46 max_order=20 bucket_order=0
+[    0.829473] fuse: init (API version 7.39)
+[    0.840509] Key type asymmetric registered
+[    0.843036] Asymmetric key parser 'x509' registered
+[    0.846042] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 241)
+[    0.850508] io scheduler mq-deadline registered
+[    0.853229] io scheduler kyber registered
+[    0.855111] io scheduler bfq registered
+[    0.857081] Serial: 8250/16550 driver, 1 ports, IRQ sharing disabled
+[    0.860470] serial8250: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+[    0.867417] printk: console [ttynull0] enabled
+[    0.869512] ACPI: bus type drm_connector registered
+[    0.874919] brd: module loaded
+[    0.883826] loop: module loaded
+[    0.885947] wireguard: WireGuard 1.0.0 loaded. See www.wireguard.com for information.
+[    0.889485] wireguard: Copyright (C) 2015-2019 Jason A. Donenfeld <Jason@zx2c4.com>. All Rights Reserved.
+[    0.894417] tun: Universal TUN/TAP device driver, 1.6
+[    0.896868] usbcore: registered new interface driver uas
+[    0.899513] usbcore: registered new interface driver usb-storage
+[    0.902291] i8042: PNP: No PS/2 controller found.
+[    0.904252] usbcore: registered new interface driver xpad
+[    2.564642] rtc_cmos rtc_cmos: broken or not accessible
+[    2.567236] gspca_main: v2.14.0 registered
+[    2.569137] usbcore: registered new interface driver uvcvideo
+[    2.571811] device-mapper: uevent: version 1.0.3
+[    2.574066] device-mapper: ioctl: 4.48.0-ioctl (2023-03-01) initialised: dm-devel@redhat.com
+[    2.578128] sdhci: Secure Digital Host Controller Interface driver
+[    2.580914] sdhci: Copyright(c) Pierre Ossman
+[    2.583289] sdhci-pltfm: SDHCI platform and OF driver helper
+[    2.586708] hid: raw HID events driver (C) Jiri Kosina
+[    2.590240] usbcore: registered new interface driver usbhid
+[    2.593549] usbhid: USB HID core driver
+[    2.595918] ashmem: initialized
+[    2.597837] gnss: GNSS driver registered with major 508
+[    2.600949] usbcore: registered new interface driver snd-usb-audio
+[    2.604620] GACT probability NOT on
+[    2.606690] Mirror/redirect action on
+[    2.608805] netem: version 1.3
+[    2.610708] u32 classifier
+[    2.612393]     input device check on
+[    2.614150]     Actions configured
+[    2.643071] xt_time: kernel timezone is -0000
+[    2.645115] ipip: IPv4 and MPLS over IPv4 tunneling driver
+[    2.647857] gre: GRE over IPv4 demultiplexor driver
+[    2.650109] ip_gre: GRE over IPv4 tunneling driver
+[    2.652686] IPv4 over IPsec tunneling driver
+[    2.654812] Initializing XFRM netlink socket
+[    2.656778] IPsec XFRM device driver
+[    2.658513] NET: Registered PF_INET6 protocol family
+[    2.661803] Segment Routing with IPv6
+[    2.663514] In-situ OAM (IOAM) with IPv6
+[    2.665485] mip6: Mobile IPv6
+[    2.667219] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    2.670388] ip6_gre: GRE over IPv6 tunneling driver
+[    2.672931] NET: Registered PF_PACKET protocol family
+[    2.675873] NET: Registered PF_KEY protocol family
+[    2.678174] NET: Registered PF_VSOCK protocol family
+[    2.680757] IPI shorthand broadcast: enabled
+[    2.682785] AVX2 version of gcm_enc/dec engaged.
+[    2.684939] AES CTR mode by8 optimization enabled
+[    2.691835] sched_clock: Marking stable (2664015837, 25613590)->(2875876780, -186247353)
+[    2.695709] registered taskstats version 1
+[    2.698012] Loading compiled-in X.509 certificates
+[    2.700640] Loaded X.509 cert 'Build time autogenerated kernel key: e0c4cfc22db488d42fe3893b072131e52e90a419'
+[    2.710153] page_owner is disabled
+[    2.712162] Key type .fscrypt registered
+[    2.714548] Key type fscrypt-provisioning registered
+[    2.717799] ALSA device list:
+[    2.719656]   No soundcards found.
+[    2.721908] Freeing unused kernel image (initmem) memory: 2948K
+[    2.724576] Write protecting the kernel read-only data: 36864k
+[    2.728057] Freeing unused kernel image (rodata/data gap) memory: 452K
+[    2.731808] Run /init as init process
+[    2.733959]   with arguments:
+[    2.735686]     /init
+[    2.737118]     nokaslr
+[    2.738601]   with environment:
+[    2.740515]     HOME=/
+[    2.741946]     TERM=linux
+[    2.744597] init: init first stage started!
+[    2.747506] init: Loading module /lib/modules/virtio_blk.ko with args ''
+[    2.751764] virtio_blk: module verification failed: signature and/or required key missing - tainting kernel
+[    2.758203] init: Loaded kernel module /lib/modules/virtio_blk.ko
+[    2.761896] init: Loading module /lib/modules/virtio_console.ko with args ''
+[    2.765806] init: Loaded kernel module /lib/modules/virtio_console.ko
+[    2.768736] init: Loading module /lib/modules/virtio_dma_buf.ko with args ''
+[    2.772180] init: Loaded kernel module /lib/modules/virtio_dma_buf.ko
+[    2.775136] init: Loading module /lib/modules/virtio_pci_modern_dev.ko with args ''
+[    2.778853] init: Loaded kernel module /lib/modules/virtio_pci_modern_dev.ko
+[    2.782079] init: Loading module /lib/modules/virtio_pci_legacy_dev.ko with args ''
+[    2.786676] virtio-pci 0000:00:01.0: virtio_pci: leaving for legacy driver
+[    2.790213] virtio_blk virtio0: 1/0/0 default/read/poll queues
+[    2.793337] virtio_blk virtio0: [vda] 6985728 512-byte logical blocks (3.58 GB/3.33 GiB)
+[blk-req] slot=1 type=0 sector=0 len=4096 status=0
+[blk] slot 1 handled 1 request(s), total 1
+[blk-req] slot=1 type=0 sector=8 len=4096 status=0
+[blk] slot 1 handled 1 request(s), total 2
+[blk-req] slot=1 type=0 sector=16 len=4096 status=0
+[blk] slot 1 handled 1 request(s), total 3
+[blk-req] slot=1 type=0 sector=24 len=4096 status=0
+[blk] slot 1 handled 1 request(s), total 4
+[blk-req] slot=1 type=0 sector=32 len=4096 status=0
+[blk] slot 1 handled 1 request(s), total 5
+[blk-req] slot=1 type=0 sector=6985720 len=4096 status=0
+[blk] slot 1 handled 1 request(s), total 6
+[blk-req] slot=1 type=0 sector=6985688 len=4096 status=0
+[blk] slot 1 handled 1 request(s), total 7
+[blk-req] slot=1 type=0 sector=6985696 len=4096 status=0
+[blk] slot 1 handled 1 request(s), total 8
+[blk-req] slot=1 type=0 sector=6985704 len=4096 status=0
+[blk] slot 1 handled 1 request(s), total 9
+[blk-req] slot=1 type=0 sector=6985712 len=4096 status=0
+[blk] slot 1 handled 1 request(s), total 10
+[    2.799134]  vda: vda1 vda2
+[    2.801103] virtio-pci 0000:00:02.0: virtio_pci: leaving for legacy driver
+[    2.804249] virtio_blk virtio1: 1/0/0 default/read/poll queues
+[    2.807391] virtio_blk virtio1: [vdb] 227328 512-byte logical blocks (116 MB/111 MiB)
+[blk-req] slot=2 type=0 sector=0 len=4096 status=0
+[blk] slot 2 handled 1 request(s), total 1
+[blk-req] slot=2 type=0 sector=8 len=4096 status=0
+[blk] slot 2 handled 1 request(s), total 2
+[blk-req] slot=2 type=0 sector=16 len=4096 status=0
+[blk] slot 2 handled 1 request(s), total 3
+[blk-req] slot=2 type=0 sector=24 len=4096 status=0
+[blk] slot 2 handled 1 request(s), total 4
+[blk-req] slot=2 type=0 sector=32 len=4096 status=0
+[blk] slot 2 handled 1 request(s), total 5
+[blk-req] slot=2 type=0 sector=227320 len=4096 status=0
+[blk] slot 2 handled 1 request(s), total 6
+[blk-req] slot=2 type=0 sector=227288 len=4096 status=0
+[blk] slot 2 handled 1 request(s), total 7
+[blk-req] slot=2 type=0 sector=227296 len=4096 status=0
+[blk] slot 2 handled 1 request(s), total 8
+[blk-req] slot=2 type=0 sector=227304 len=4096 status=0
+[blk] slot 2 handled 1 request(s), total 9
+[blk-req] slot=2 type=0 sector=227312 len=4096 status=0
+[blk] slot 2 handled 1 request(s), total 10
+[    2.813431]  vdb: vdb1
+[    2.815199] virtio-pci 0000:00:03.0: virtio_pci: leaving for legacy driver
+[    2.819219] virtio_blk virtio2: 1/0/0 default/read/poll queues
+[    2.822788] virtio_blk virtio2: [vdc] 16777216 512-byte logical blocks (8.59 GB/8.00 GiB)
+[blk-req] slot=3 type=0 sector=0 len=4096 status=0
+[blk] slot 3 handled 1 request(s), total 1
+[    2.828263] virtio-pci 0000:00:06.0: virtio_pci: leaving for legacy driver
+[    2.832282] virtio_blk virtio3: 1/0/0 default/read/poll queues
+[    2.835811] virtio_blk virtio3: [vdd] 36864 512-byte logical blocks (18.9 MB/18.0 MiB)
+[blk-req] slot=6 type=0 sector=0 len=4096 status=0
+[blk] slot 6 handled 1 request(s), total 1
+[blk-req] slot=6 type=0 sector=8 len=4096 status=0
+[blk] slot 6 handled 1 request(s), total 2
+[blk-req] slot=6 type=0 sector=16 len=4096 status=0
+[blk] slot 6 handled 1 request(s), total 3
+[blk-req] slot=6 type=0 sector=24 len=4096 status=0
+[blk] slot 6 handled 1 request(s), total 4
+[blk-req] slot=6 type=0 sector=32 len=4096 status=0
+[blk] slot 6 handled 1 request(s), total 5
+[blk-req] slot=6 type=0 sector=36856 len=4096 status=0
+[blk] slot 6 handled 1 request(s), total 6
+[blk-req] slot=6 type=0 sector=36824 len=4096 status=0
+[blk] slot 6 handled 1 request(s), total 7
+[blk-req] slot=6 type=0 sector=36832 len=4096 status=0
+[blk] slot 6 handled 1 request(s), total 8
+[blk-req] slot=6 type=0 sector=36840 len=4096 status=0
+[blk] slot 6 handled 1 request(s), total 9
+[blk-req] slot=6 type=0 sector=36848 len=4096 status=0
+[blk] slot 6 handled 1 request(s), total 10
+[    2.842365]  vdd: vdd1
+[    2.844012] virtio-pci 0000:00:07.0: virtio_pci: leaving for legacy driver
+[    2.852676] virtio-pci 0000:00:0a.0: virtio_pci: leaving for legacy driver
+[blk-req] slot=6 type=0 sector=2048 len=16384 status=0
+[blk] slot 6 handled 1 request(s), total 11
+[blk-req] slot=6 type=0 sector=2050 len=1024 status=0
+[blk] slot 6 handled 1 request(s), total 12
+[blk-req] slot=6 type=0 sector=2048 len=4096 status=0
+[blk] slot 6 handled 1 request(s), total 13
+[blk-req] slot=6 type=0 sector=2056 len=4096 status=0
+[blk] slot 6 handled 1 request(s), total 14
+[blk-req] slot=6 type=0 sector=2080 len=4096 status=0
+[blk] slot 6 handled 1 request(s), total 15
+[blk-req] slot=6 type=0 sector=4176 len=4096 status=0
+[blk] slot 6 handled 1 request(s), total 16
+[blk-req] slot=6 type=1 sector=2048 len=4096 status=0
+[blk] slot 6 handled 1 request(s), total 17
+[blk-req] slot=6 type=4 sector=0 len=0 status=0
+[blk] slot 6 handled 1 request(s), total 18
+[    2.871203] EXT4-fs (vdd1): mounted filesystem b08db4c1-cfe5-46f0-b32a-f06729e6a3f2 r/w with ordered data mode. Quota mode: none.
+[blk-req] slot=6 type=0 sector=4128 len=4096 status=0
+[blk] slot 6 handled 1 request(s), total 19
+[blk-req] slot=1 type=0 sector=4104 len=4096 status=0
+[blk] slot 1 handled 1 request(s), total 11
+[blk-req] slot=1 type=0 sector=4120 len=4096 status=0
+[blk-req] slot=1 type=0 sector=4128 len=4096 status=0
+[blk-req] slot=1 type=0 sector=4136 len=4096 status=0
+[blk-req] slot=1 type=0 sector=4144 len=4096 status=0
+[blk] slot 1 handled 4 request(s), total 15
+[blk-req] slot=1 type=0 sector=2048 len=131072 status=0
+[blk] slot 1 handled 1 request(s), total 16
+[blk-req] slot=1 type=0 sector=1956640 len=4096 status=0
+[blk] slot 1 handled 1 request(s), total 17
+[blk-req] slot=6 type=0 sector=2064 len=4096 status=0
+[blk] slot 6 handled 1 request(s), total 20
+[blk-req] slot=6 type=1 sector=2088 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2096 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2104 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2112 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2120 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2128 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2136 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2144 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2152 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2160 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2168 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2176 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2184 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2192 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2200 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2208 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2216 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2224 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2232 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2240 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2248 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2256 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2264 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2272 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2280 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2288 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2296 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2304 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2312 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2320 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2328 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2336 len=4096 status=0
+[blk] slot 6 handled 32 request(s), total 52
+[blk-req] slot=6 type=1 sector=2344 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2352 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2360 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2368 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2376 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2384 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2392 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2400 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2408 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2416 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2424 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2432 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2440 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2448 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2456 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2464 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2472 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2480 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2488 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2496 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2504 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2512 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2520 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2528 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2536 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2544 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2552 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2560 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2568 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2576 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2584 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2592 len=4096 status=0
+[blk] slot 6 handled 32 request(s), total 84
+[blk-req] slot=6 type=1 sector=2600 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2608 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2616 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2624 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2632 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2640 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2648 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2656 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2664 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2672 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2680 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2688 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2696 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2704 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2712 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2720 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2728 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2736 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2744 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2752 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2760 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2768 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2776 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2784 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2792 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2800 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2808 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2816 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2824 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2832 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2840 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2848 len=4096 status=0
+[blk] slot 6 handled 32 request(s), total 116
+[blk-req] slot=6 type=1 sector=2856 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2864 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2872 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2880 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2888 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2896 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2904 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2912 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2920 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2928 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2936 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2944 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2952 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2960 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2968 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2976 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2984 len=4096 status=0
+[blk-req] slot=6 type=1 sector=2992 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3000 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3008 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3016 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3024 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3032 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3040 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3048 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3056 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3064 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3072 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3080 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3088 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3096 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3104 len=4096 status=0
+[blk] slot 6 handled 32 request(s), total 148
+[blk-req] slot=6 type=1 sector=3112 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3120 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3128 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3136 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3144 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3152 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3160 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3168 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3176 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3184 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3192 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3200 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3208 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3216 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3224 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3232 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3240 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3248 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3256 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3264 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3272 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3280 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3288 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3296 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3304 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3312 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3320 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3328 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3336 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3344 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3352 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3360 len=4096 status=0
+[blk] slot 6 handled 32 request(s), total 180
+[blk-req] slot=6 type=1 sector=3368 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3376 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3384 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3392 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3400 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3408 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3416 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3424 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3432 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3440 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3448 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3456 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3464 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3472 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3480 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3488 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3496 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3504 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3512 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3520 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3528 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3536 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3544 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3552 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3560 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3568 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3576 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3584 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3592 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3600 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3608 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3616 len=4096 status=0
+[blk] slot 6 handled 32 request(s), total 212
+[blk-req] slot=6 type=1 sector=3624 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3632 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3640 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3648 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3656 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3664 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3672 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3680 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3688 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3696 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3704 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3712 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3720 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3728 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3736 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3744 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3752 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3760 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3768 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3776 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3784 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3792 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3800 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3808 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3816 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3824 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3832 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3840 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3848 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3856 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3864 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3872 len=4096 status=0
+[blk] slot 6 handled 32 request(s), total 244
+[blk-req] slot=6 type=1 sector=3880 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3888 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3896 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3904 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3912 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3920 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3928 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3936 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3944 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3952 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3960 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3968 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3976 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3984 len=4096 status=0
+[blk-req] slot=6 type=1 sector=3992 len=4096 status=0
+[blk-req] slot=6 type=1 sector=4000 len=4096 status=0
+[blk-req] slot=6 type=1 sector=4008 len=4096 status=0
+[blk-req] slot=6 type=1 sector=4016 len=4096 status=0
+[blk-req] slot=6 type=1 sector=4024 len=4096 status=0
+[blk-req] slot=6 type=1 sector=4032 len=4096 status=0
+[blk-req] slot=6 type=1 sector=4040 len=4096 status=0
+[blk-req] slot=6 type=1 sector=4048 len=4096 status=0
+[blk-req] slot=6 type=1 sector=4056 len=4096 status=0
+[blk-req] slot=6 type=1 sector=4064 len=4096 status=0
+[blk-req] slot=6 type=1 sector=4072 len=4096 status=0
+[blk-req] slot=6 type=1 sector=4080 len=4096 status=0
+[blk-req] slot=6 type=1 sector=4088 len=4096 status=0
+[blk-req] slot=6 type=1 sector=4096 len=4096 status=0
+[blk-req] slot=6 type=1 sector=4104 len=4096 status=0
+[blk-req] slot=6 type=1 sector=4112 len=4096 status=0
+[blk-req] slot=6 type=1 sector=4120 len=4096 status=0
+[blk] slot 6 handled 31 request(s), total 275
+[blk-req] slot=6 type=4 sector=0 len=0 status=0
+[blk] slot 6 handled 1 request(s), total 276
+[blk-req] slot=1 type=0 sector=1956136 len=4096 status=0
+[blk] slot 1 handled 1 request(s), total 18
+[    4.894481] kvm: exiting hardware virtualization
+[    4.896880] reboot: Restarting system with command 'bootloader'
+[    4.900153] reboot: machine restart
+[kvm] guest reset via port 0x71 val=0x0
+--- serial console (24396 bytes) ---
