@@ -17,5 +17,5 @@ echo "serial log: $LOG"
   --disk "$IMG_DIR/vendor.img" \
   --disk "$USERDATA" \
   --disk "$IMG_DIR/encryptionkey.img" \
-  --cmdline "8250.nr_uarts=1 clocksource=pit console=ttyS0,115200 earlyprintk=serial,0x3f8,115200 loglevel=8 nokaslr androidboot.hardware=ranchu androidboot.selinux=permissive androidboot.qemu=1 androidboot.init_fatal_panic=true" \
+  --cmdline "8250.nr_uarts=1 clocksource=pit console=ttyS0,115200 earlyprintk=serial,0x3f8,115200 loglevel=8 nokaslr androidboot.hardware=ranchu androidboot.selinux=permissive androidboot.qemu=1 androidboot.init_fatal_panic=true androidboot.boot_devices=pci0000:00/0000:00:06.0" \
   2>&1 | tee "$LOG"

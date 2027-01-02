@@ -584,3 +584,9 @@ Bảng slot-đĩa: slot1 system (vda, vbmeta+super), slot2 vendor
 (vdb), slot3 userdata (vdc), slot6 encryptionkey/metadata
 (vdd). Mỗi request log [blk-req] type/sector/len/status.
 VM shutdown exit log rõ reason.
+
+### boot_devices (v0.25)
+
+Log v0.24 chỉ GPT scan rồi reboot lặng. Thêm
+androidboot.boot_devices=pci0000:00/0000:00:06.0 (slot
+metadata) để init tìm boot device/by-name.
