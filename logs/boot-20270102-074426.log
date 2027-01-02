@@ -1,0 +1,578 @@
+android-rust-emu MVP
+config: RAM 4096 MiB | vCPUs 1 | display 1080x2400 (framebuffer 9.9 MiB)
+guest RAM: mmap 4.0 GiB ok (checksum 0xb9d103fd6854a325)
+framebuffer: 1080x2400 RGBA8888 allocated+painted (sum 0x0027792134dc0000)
+input: touch event queue OK (8 evdev events generated)
+kernel: images/google-35/x86_64/kernel-ranchu — Linux bzImage kernel (19.4 MiB)
+virtio-blk (PCI 00:01.0, IRQ 11): images/google-35/x86_64/system.img capacity 6985728 sectors (3.3 GiB)
+virtio-blk (PCI 00:02.0, IRQ 6): images/google-35/x86_64/vendor.img capacity 227328 sectors (111.0 MiB)
+virtio-blk (PCI 00:03.0, IRQ 7): images/google-35/userdata.img capacity 16777216 sectors (8.0 GiB)
+virtio-blk (PCI 00:06.0, IRQ 8): images/google-35/x86_64/encryptionkey.img capacity 36864 sectors (18.0 MiB)
+kernel: images/google-35/x86_64/kernel-ranchu (19.4 MiB)
+bzImage header: boot protocol 2.15, setup 31 sectors, syssize 19881 KiB, code32_start 0x100000, initrd_addr_max 0x7fffffff, alignment 0x200000, relocatable=true, xloadflags 0x0023, cmdline_size 2047, payload 708+20323256 bytes, pref_address 0x1000000, init_size 47628 KiB
+initrd: images/google-35/x86_64/ramdisk.img (2.1 MiB)
+boot plan: kernel @0x1000000, boot_params @0x10000, cmdline @0x20000, initrd @0x7fdf1000 (2154591 bytes), GDT @0x500, stack @0x8f000, entry RIP 0x1000000
+cmdline: "8250.nr_uarts=1 clocksource=pit console=ttyS0,115200 earlyprintk=serial,0x3f8,115200 loglevel=8 nokaslr androidboot.hardware=ranchu androidboot.selinux=permissive androidboot.qemu=1 androidboot.init_fatal_panic=true androidboot.boot_devices=pci0000:00/0000:00:01.0,pci0000:00/0000:00:02.0,pci0000:00/0000:00:03.0,pci0000:00/0000:00:06.0"
+loaded+verified: kernel protected-mode image @ 0x1000000 (64 bytes checked)
+loaded+verified: boot_params zero page @ 0x10000 (512 bytes checked)
+loaded+verified: cmdline @ 0x20000 (337 bytes checked)
+loaded+verified: initrd @ 0x7fdf1000 (64 bytes checked)
+loaded+verified: GDT @ 0x500 (40 bytes checked)
+loaded+verified: RSDP table @ 0xe0000 (36 bytes)
+loaded+verified: XSDT table @ 0xe1000 (52 bytes)
+loaded+verified: FADT table @ 0xe2000 (276 bytes)
+loaded+verified: MADT table @ 0xe3000 (80 bytes)
+loaded+verified: DSDT table @ 0xe4000 (321 bytes)
+loaded+verified: MP config table @ 0xe8000 (192 bytes)
+loaded+verified: MP float table @ 0xf0000 (16 bytes)
+virtio-blk PCI 00:01.0 IRQ 11: images/google-35/x86_64/system.img (6985728 sectors)
+virtio-blk PCI 00:02.0 IRQ 6: images/google-35/x86_64/vendor.img (227328 sectors)
+virtio-blk PCI 00:03.0 IRQ 7: images/google-35/userdata.img (16777216 sectors)
+virtio-blk PCI 00:06.0 IRQ 8: images/google-35/x86_64/encryptionkey.img (36864 sectors)
+virtio-gpu PCI 00:08.0 IRQ 12: 1080x2400 2D scanout + gfxstream capset plumbing (no host renderer)
+virtio-input PCI 00:09.0 IRQ 5: touch/mouse/key event queue
+virtio-rng PCI 00:10.0 IRQ 15, virtio-console PCI 00:11.0 IRQ 3,              virtio-vsock PCI 00:12.0 IRQ 14 (guest CID 3)
+virtio-net PCI 00:07.0 IRQ 10: MAC 52:54:00:12:34:56 (user-net NAT 10.0.2.15/24 gw 10.0.2.2 dns 10.0.2.3 backend)
+KVM: /dev/kvm available, API version 12 — booting kernel
+[kvm] RAM split: 0..0xe0000000 + 0x100000000..0x120000000, MMIO hole unmapped
+[kvm] CPUID set from host-supported set
+[io] dir=1 port=0x3fb size=1 count=1
+[io] dir=1 port=0x3f9 size=1 count=1
+[io] dir=1 port=0x3fa size=1 count=1
+[io] dir=1 port=0x3fc size=1 count=1
+[io] dir=0 port=0x3fb size=1 count=1
+[io] dir=1 port=0x3fb size=1 count=1
+[io] dir=1 port=0x3f8 size=1 count=1
+[io] dir=1 port=0x3f9 size=1 count=1
+[io] dir=1 port=0x3fb size=1 count=1
+[io] dir=0 port=0x3fd size=1 count=1
+[io] dir=1 port=0x3f8 size=1 count=1
+N[io] dir=0 port=0x3fd size=1 count=1
+[io] dir=1 port=0x3f8 size=1 count=1
+o[io] dir=0 port=0x3fd size=1 count=1
+[io] dir=1 port=0x3f8 size=1 count=1
+ [io] dir=0 port=0x3fd size=1 count=1
+[io] dir=1 port=0x3f8 size=1 count=1
+E[io] dir=0 port=0x3fd size=1 count=1
+[io] dir=1 port=0x3f8 size=1 count=1
+F[io] dir=0 port=0x3fd size=1 count=1
+I environment detected.
+early console in extract_kernel
+input_data: 0x0000000002ae02c4
+input_len: 0x0000000001361bb8
+output: 0x0000000001000000
+output_len: 0x0000000002df3b84
+kernel_total_size: 0x0000000002a2c000
+needed_size: 0x0000000002e00000
+trampoline_32bit: 0x0000000000000000
+
+
+KASLR disabled: 'nokaslr' on cmdline.
+
+
+Decompressing Linux... Parsing ELF... No relocation needed... done.
+Booting the kernel (entry_offset: 0x0000000000000000).
+[    0.000000] Linux version 6.6.50-android15-8-g8adecb593e9b-ab12525588 (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Fri Oct 18 23:59:20 UTC 2024
+[    0.000000] Command line: 8250.nr_uarts=1 clocksource=pit console=ttyS0,115200 earlyprintk=serial,0x3f8,115200 loglevel=8 nokaslr androidboot.hardware=ranchu androidboot.selinux=permissive androidboot.qemu=1 androidboot.init_fatal_panic=true androidboot.boot_devices=pci0000:00/0000:00:01.0,pci0000:00/0000:00:02.0,pci0000:00/0000:00:03.0,pci0000:00/0000:00:06.0
+[    0.000000] [Firmware Bug]: TSC doesn't count with P0 frequency!
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff] usable
+[    0.000000] BIOS-e820: [mem 0x000000000009fc00-0x00000000000fffff] reserved
+[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x00000000dfffffff] usable
+[    0.000000] BIOS-e820: [mem 0x00000000e0000000-0x00000000ffffffff] reserved
+[    0.000000] stackdepot: disabled
+[    0.000000] printk: bootconsole [earlyser0] enabled
+[    0.000000] NX (Execute Disable) protection: active
+[    0.000000] APIC: Static calls initialized
+[    0.000000] DMI not present or invalid.
+[    0.000000] Hypervisor detected: KVM
+[    0.000000] kvm-clock: Using msrs 4b564d01 and 4b564d00
+[    0.000002] kvm-clock: using sched offset of 156975861 cycles
+[    0.001579] clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.006220] tsc: Detected 2596.118 MHz processor
+[    0.007922] e820: update [mem 0x00000000-0x00000fff] usable ==> reserved
+[    0.009869] e820: remove [mem 0x000a0000-0x000fffff] usable
+[    0.011542] last_pfn = 0xe0000 max_arch_pfn = 0x400000000
+[    0.013252] MTRRs disabled by BIOS
+[    0.014236] x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+[    0.016417] found SMP MP-table at [mem 0x000f0000-0x000f000f]
+[    0.018276] Using GB pages for direct mapping
+[    0.019753] RAMDISK: [mem 0x7fdf1000-0x7fffffff]
+[    0.021163] ACPI: Early table checksum verification disabled
+[    0.022599] ACPI: RSDP 0x00000000000E0000 000024 (v02 RUSTVM)
+[    0.024065] ACPI: XSDT 0x00000000000E1000 000034 (v01 RUSTVM ANDRDEMU 00000001 RUST 00000001)
+[    0.026194] ACPI: FACP 0x00000000000E2000 000114 (v06 RUSTVM ANDRDEMU 00000001 RUST 00000001)
+[    0.028363] ACPI: DSDT 0x00000000000E4000 000141 (v02 RUSTVM ANDRDEMU 00000001 RUST 00000001)
+[    0.030838] ACPI: APIC 0x00000000000E3000 000050 (v05 RUSTVM ANDRDEMU 00000001 RUST 00000001)
+[    0.033157] ACPI: Reserving FACP table memory at [mem 0xe2000-0xe2113]
+[    0.034815] ACPI: Reserving DSDT table memory at [mem 0xe4000-0xe4140]
+[    0.036513] ACPI: Reserving APIC table memory at [mem 0xe3000-0xe304f]
+[    0.038454] Zone ranges:
+[    0.039098]   DMA32    [mem 0x0000000000001000-0x00000000dfffffff]
+[    0.040632]   Normal   empty
+[    0.041380] Movable zone start for each node
+[    0.042486] NoSplit zone start for each node
+[    0.043505] NoMerge zone start for each node
+[    0.044592] Early memory node ranges
+[    0.045504]   node   0: [mem 0x0000000000001000-0x000000000009efff]
+[    0.047241]   node   0: [mem 0x0000000000100000-0x00000000dfffffff]
+[    0.049486] Initmem setup node 0 [mem 0x0000000000001000-0x00000000dfffffff]
+[    0.051838] On node 0, zone DMA32: 1 pages in unavailable ranges
+[    0.160807] On node 0, zone DMA32: 97 pages in unavailable ranges
+[    0.164378] ACPI: LAPIC_NMI (acpi_id[0xff] high edge lint[0x1])
+[    0.168307] IOAPIC[0]: apic_id 0, version 17, address 0xfec00000, GSI 0-23
+[    0.170302] ACPI: INT_SRC_OVR (bus 0 bus_irq 0 global_irq 2 dfl dfl)
+[    0.172157] ACPI: Using ACPI (MADT) for SMP configuration information
+[    0.174226] TSC deadline timer available
+[    0.175579] smpboot: Allowing 1 CPUs, 0 hotplug CPUs
+[    0.177279] kvm-guest: APIC: eoi() replaced with kvm_guest_apic_eoi_write()
+[    0.179750] PM: hibernation: Registered nosave memory: [mem 0x00000000-0x00000fff]
+[    0.182363] PM: hibernation: Registered nosave memory: [mem 0x0009f000-0x0009ffff]
+[    0.184867] PM: hibernation: Registered nosave memory: [mem 0x000a0000-0x000fffff]
+[    0.187465] Cannot find an available gap in the 32-bit address range
+[    0.189564] PCI devices with unassigned 32-bit BARs may not work!
+[    0.191669] [mem 0xe0100000-0xe04fffff] available for PCI devices
+[    0.193690] Booting paravirtualized kernel on KVM
+[    0.195310] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645519600211568 ns
+[    0.198769] 'bootconfig' found on command line, but no bootconfig found
+[    0.200956] setup_percpu: NR_CPUS:32 nr_cpumask_bits:1 nr_cpu_ids:1 nr_node_ids:1
+[    0.207474] percpu: Embedded 56 pages/cpu s192488 r8192 d28696 u2097152
+[    0.209779] pcpu-alloc: s192488 r8192 d28696 u2097152 alloc=1*2097152
+[    0.211656] pcpu-alloc: [0] 0 
+[    0.212567] Kernel command line: console=ttynull stack_depot_disable=on cgroup_disable=pressure bootconfig 8250.nr_uarts=1 clocksource=pit console=ttyS0,115200 earlyprintk=serial,0x3f8,115200 loglevel=8 nokaslr androidboot.hardware=ranchu androidboot.selinux=permissive androidboot.qemu=1 androidboot.init_fatal_panic=true androidboot.boot_devices=pci0000:00/0000:00:01.0,pci0000:00/0000:00:02.0,pci0000:00/0000:00:03.0,pci0000:00/0000:00:06.0
+[    0.224333] cgroup: Disabling pressure control group feature
+[    0.226049] Unknown kernel command line parameters "nokaslr", will be passed to user space.
+[    0.228473] random: crng init done
+[    0.237205] Dentry cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+[    0.243473] Inode-cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.245894] Built 1 zonelists, mobility grouping on.  Total pages: 902912
+[    0.248948] mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+[    0.254575] Memory: 3559208K/3669624K available (22528K kernel code, 2120K rwdata, 13884K rodata, 2948K init, 872K bss, 110160K reserved, 0K cma-reserved)
+[    0.258360] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+Poking KASLR using RDRAND RDTSC...
+[    0.261695] rcu: Preemptible hierarchical RCU implementation.
+[    0.263137] rcu: 	RCU event tracing is enabled.
+[    0.264354] rcu: 	RCU restricting CPUs from NR_CPUS=32 to nr_cpu_ids=1.
+[    0.266071] rcu: 	RCU priority boosting: priority 1 delay 500 ms.
+[    0.267623] 	Trampoline variant of Tasks RCU enabled.
+[    0.268935] 	Tracing variant of Tasks RCU enabled.
+[    0.270178] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.272004] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+[    0.275200] NR_IRQS: 4352, nr_irqs: 256, preallocated irqs: 0
+[    0.277023] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.279079] kfence: initialized - using 524288 bytes for 63 objects at 0x(____ptrval____)-0x(____ptrval____)
+[    0.281687] printk: console [ttyS0] enabled
+[    0.281687] printk: console [ttyS0] enabled
+[    0.283866] printk: bootconsole [earlyser0] disabled
+[    0.283866] printk: bootconsole [earlyser0] disabled
+[    0.286513] ACPI: Core revision 20230628
+[    0.287596] APIC: Switch to symmetric I/O mode setup
+[    0.289397] x2apic enabled
+[    0.290903] APIC: Switched APIC routing to: physical x2apic
+[    0.292869] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x256be91b82e, max_idle_ns: 440795290503 ns
+[    0.296135] Calibrating delay loop (skipped) preset value.. 5192.23 BogoMIPS (lpj=10384472)
+[    0.298884] x86/cpu: User Mode Instruction Prevention (UMIP) activated
+[    0.300131] Last level iTLB entries: 4KB 64, 2MB 64, 4MB 32
+[    0.300131] Last level dTLB entries: 4KB 128, 2MB 128, 4MB 64, 1GB 0
+[    0.300131] Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+[    0.300131] Spectre V2 : Mitigation: Retpolines
+[    0.300131] Spectre V2 : Spectre v2 / SpectreRSB mitigation: Filling RSB on context switch
+[    0.300131] Spectre V2 : Spectre v2 / SpectreRSB : Filling RSB on VMEXIT
+[    0.300131] Speculative Store Bypass: Vulnerable
+[    0.300131] x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+[    0.300131] x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+[    0.300131] x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+[    0.300131] x86/fpu: Supporting XSAVE feature 0x020: 'AVX-512 opmask'
+[    0.300131] x86/fpu: Supporting XSAVE feature 0x040: 'AVX-512 Hi256'
+[    0.300131] x86/fpu: Supporting XSAVE feature 0x080: 'AVX-512 ZMM_Hi256'
+[    0.300131] x86/fpu: Supporting XSAVE feature 0x800: 'Control-flow User registers'
+[    0.300131] x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+[    0.300131] x86/fpu: xstate_offset[5]:  832, xstate_sizes[5]:   64
+[    0.300131] x86/fpu: xstate_offset[6]:  896, xstate_sizes[6]:  512
+[    0.300131] x86/fpu: xstate_offset[7]: 1408, xstate_sizes[7]: 1024
+[    0.300131] x86/fpu: xstate_offset[11]: 2432, xstate_sizes[11]:   16
+[    0.300131] x86/fpu: Enabled xstate features 0x8e7, context size is 2448 bytes, using 'compacted' format.
+[    0.300131] SMP alternatives: Using kCFI
+[    0.300131] Freeing SMP alternatives memory: 52K
+[    0.300131] pid_max: default: 32768 minimum: 301
+[    0.300131] LSM: initializing lsm=capability,selinux,bpf,integrity
+[    0.300131] SELinux:  Initializing.
+[    0.300131] LSM support for eBPF active
+[    0.300131] Mount-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.300131] Mountpoint-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.300131] smpboot: CPU0: AMD 1a/02 (family: 0x1a, model: 0x2, stepping: 0x1)
+[    0.300131] RCU Tasks: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1.
+[    0.300273] RCU Tasks Trace: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1.
+[    0.303002] Performance Events: PMU not available due to virtualization, using software events only.
+[    0.304242] signal: max sigframe size: 3376
+[    0.305796] rcu: Hierarchical SRCU implementation.
+[    0.307447] rcu: 	Max phase no-delay instances is 1000.
+[    0.308646] dyndbg: Ignore empty _ddebug table in a CONFIG_DYNAMIC_DEBUG_CORE build
+[    0.311358] smp: Bringing up secondary CPUs ...
+[    0.312147] smp: Brought up 1 node, 1 CPU
+[    0.313516] smpboot: Max logical packages: 1
+[    0.315060] smpboot: Total of 1 processors activated (5192.23 BogoMIPS)
+[    0.316669] x86/mm: Memory block size: 128MB
+[    0.318939] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.320204] futex hash table entries: 256 (order: 2, 16384 bytes, linear)
+[    0.327880] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.328308] audit: initializing netlink subsys (disabled)
+[    0.330518] thermal_sys: Registered thermal governor 'bang_bang'
+[    0.330519] thermal_sys: Registered thermal governor 'step_wise'
+[    0.332151] audit: type=2000 audit(1798875867.413:1): state=initialized audit_enabled=0 res=1
+[    0.336143] thermal_sys: Registered thermal governor 'user_space'
+[    0.336202] cpuidle: using governor menu
+[io] unknown OUT port=0xcfb val=0x1
+[    0.341474] PCI: Using configuration type 1 for base access
+[    0.343131] PCI: Using configuration type 1 for extended access
+[    0.344323] kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+[    0.350956] cryptd: max_cpu_qlen set to 1000
+[    0.352766] ACPI: Added _OSI(Module Device)
+[    0.354053] ACPI: Added _OSI(Processor Device)
+[    0.355392] ACPI: Added _OSI(3.0 _SCP Extensions)
+[    0.356144] ACPI: Added _OSI(Processor Aggregator Device)
+[    0.357839] ACPI: 1 ACPI AML tables successfully acquired and loaded
+[    0.359770] ACPI: _OSC evaluated successfully for all CPUs
+[    0.360142] ACPI: Interpreter enabled
+[    0.361263] ACPI: PM: (supports S0)
+[    0.362322] ACPI: Using IOAPIC for interrupt routing
+[    0.363983] PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+[    0.364141] PCI: Using E820 reservations for host bridge windows
+[    0.366179] ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00])
+[    0.367966] acpi PNP0A03:00: _OSC: OS supports [ExtendedConfig ASPM ClockPM Segments MSI HPX-Type3]
+[    0.368194] PCI host bridge to bus 0000:00
+[    0.369341] pci_bus 0000:00: root bus resource [io  0x1000-0xffff window]
+[    0.371204] pci_bus 0000:00: root bus resource [mem 0xe0000000-0xefffffff window]
+[    0.372136] pci_bus 0000:00: root bus resource [bus 00]
+[    0.374066] pci 0000:00:00.0: [8086:1237] type 00 class 0x060000
+[    0.376884] pci 0000:00:01.0: [1af4:1001] type 00 class 0x010000
+[    0.378825] pci 0000:00:01.0: reg 0x10: [io  0xc040-0xc07f]
+[    0.381685] pci 0000:00:02.0: [1af4:1001] type 00 class 0x010000
+[    0.383613] pci 0000:00:02.0: reg 0x10: [io  0xc080-0xc0bf]
+[    0.385662] pci 0000:00:03.0: [1af4:1001] type 00 class 0x010000
+[    0.387587] pci 0000:00:03.0: reg 0x10: [io  0xc0c0-0xc0ff]
+[    0.389716] pci 0000:00:06.0: [1af4:1001] type 00 class 0x010000
+[    0.391653] pci 0000:00:06.0: reg 0x10: [io  0xc180-0xc1bf]
+[    0.393750] pci 0000:00:07.0: [1af4:1000] type 00 class 0x020000
+[    0.395678] pci 0000:00:07.0: reg 0x10: [io  0xc1c0-0xc1ff]
+[    0.397851] pci 0000:00:08.0: [1af4:1050] type 00 class 0x000300
+[    0.399780] pci 0000:00:08.0: reg 0x10: [mem 0xe1000000-0xe100ffff]
+[    0.402754] pci 0000:00:09.0: [1af4:1052] type 00 class 0x000900
+[    0.404431] pci 0000:00:09.0: reg 0x10: [mem 0xe1010000-0xe101ffff]
+[    0.408851] pci 0000:00:0a.0: [1af4:1005] type 00 class 0xff0000
+[    0.411182] pci 0000:00:0a.0: reg 0x10: [io  0xc280-0xc2bf]
+[    0.413698] pci 0000:00:0b.0: [1af4:1003] type 00 class 0x070000
+[    0.416031] pci 0000:00:0b.0: reg 0x10: [io  0xc2c0-0xc2ff]
+[    0.417857] pci 0000:00:0c.0: [1af4:1053] type 00 class 0x00ff00
+[    0.420204] pci 0000:00:0c.0: reg 0x10: [mem 0xe1020000-0xe102ffff]
+[    0.424859] pci_bus 0000:00: on NUMA node 0
+[    0.426418] iommu: Default domain type: Translated
+[    0.428043] iommu: DMA domain TLB invalidation policy: lazy mode
+[    0.428350] SCSI subsystem initialized
+[    0.429504] ACPI: bus type USB registered
+[    0.430719] usbcore: registered new interface driver usbfs
+[    0.432157] usbcore: registered new interface driver hub
+[    0.433734] usbcore: registered new device driver usb
+[    0.435339] mc: Linux media interface: v0.10
+[    0.436144] videodev: Linux video capture interface: v2.00
+[    0.437819] EDAC MC: Ver: 3.0.0
+[    0.439619] Advanced Linux Sound Architecture Driver Initialized.
+[    0.440411] PCI: Using ACPI for IRQ routing
+[    0.441654] PCI: pci_cache_line_size set to 64 bytes
+[    0.443674] e820: reserve RAM buffer [mem 0x0009fc00-0x0009ffff]
+[    0.444182] vgaarb: loaded
+[    0.445179] clocksource: Switched to clocksource kvm-clock
+[    0.447329] VFS: Disk quotas dquot_6.6.0
+[    0.448131] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    0.450612] pnp: PnP ACPI init
+[    0.451593] pnp: PnP ACPI: found 0 devices
+[    0.453074] NET: Registered PF_INET protocol family
+[    0.455782] IP idents hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.458525] tcp_listen_portaddr_hash hash table entries: 2048 (order: 3, 32768 bytes, linear)
+[    0.461763] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.464654] TCP established hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.469402] TCP bind hash table entries: 32768 (order: 8, 1048576 bytes, linear)
+[    0.471590] TCP: Hash tables configured (established 32768 bind 32768)
+[    0.474083] UDP hash table entries: 2048 (order: 4, 65536 bytes, linear)
+[    0.476261] UDP-Lite hash table entries: 2048 (order: 4, 65536 bytes, linear)
+[    0.478406] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.480100] NET: Registered PF_XDP protocol family
+[    0.481799] pci_bus 0000:00: resource 4 [io  0x1000-0xffff window]
+[    0.483644] pci_bus 0000:00: resource 5 [mem 0xe0000000-0xefffffff window]
+[    0.485722] pci 0000:00:00.0: Limiting direct PCI/PCI transfers
+[    0.487770] PCI: CLS 0 bytes, default 64
+[    0.489080] kvm_intel: VMX not supported by CPU 0
+[    0.490684] Trying to unpack rootfs image as initramfs...
+[    0.493419] kvm_amd: TSC scaling supported
+[    0.494660] kvm_amd: Nested Virtualization enabled
+[    0.496111] kvm_amd: Nested Paging enabled
+[    0.501174] kvm_amd: Virtual VMLOAD VMSAVE supported
+[    0.502641] kvm_amd: PMU virtualization is disabled
+[    0.509719] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x256be91b82e, max_idle_ns: 440795290503 ns
+[    0.517357] clocksource: Switched to clocksource tsc
+[    0.519105] platform rtc_cmos: registered platform RTC device (no PNP device found)
+[    0.529484] Initialise system trusted keyrings
+[    0.531209] workingset: timestamp_bits=46 max_order=20 bucket_order=0
+[    0.537347] fuse: init (API version 7.39)
+[    0.541842] Freeing initrd memory: 2108K
+[    0.546792] Key type asymmetric registered
+[    0.548205] Asymmetric key parser 'x509' registered
+[    0.550005] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 241)
+[    0.552230] io scheduler mq-deadline registered
+[    0.553625] io scheduler kyber registered
+[    0.554841] io scheduler bfq registered
+[    0.556155] Serial: 8250/16550 driver, 1 ports, IRQ sharing disabled
+[    0.558384] serial8250: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+[    0.562257] printk: console [ttynull0] enabled
+[    0.563848] ACPI: bus type drm_connector registered
+[    0.566877] brd: module loaded
+[    0.572640] loop: module loaded
+[    0.574143] wireguard: WireGuard 1.0.0 loaded. See www.wireguard.com for information.
+[    0.576791] wireguard: Copyright (C) 2015-2019 Jason A. Donenfeld <Jason@zx2c4.com>. All Rights Reserved.
+[    0.580473] tun: Universal TUN/TAP device driver, 1.6
+[    0.582381] usbcore: registered new interface driver uas
+[    0.584295] usbcore: registered new interface driver usb-storage
+[    0.586552] i8042: PNP: No PS/2 controller found.
+[    0.588269] usbcore: registered new interface driver xpad
+[io] unknown OUT port=0x70 val=0x0
+[    2.046937] rtc_cmos rtc_cmos: broken or not accessible
+[    2.048740] gspca_main: v2.14.0 registered
+[    2.050400] usbcore: registered new interface driver uvcvideo
+[    2.052510] device-mapper: uevent: version 1.0.3
+[    2.054393] device-mapper: ioctl: 4.48.0-ioctl (2023-03-01) initialised: dm-devel@redhat.com
+[    2.057923] sdhci: Secure Digital Host Controller Interface driver
+[    2.060254] sdhci: Copyright(c) Pierre Ossman
+[    2.061695] sdhci-pltfm: SDHCI platform and OF driver helper
+[    2.063568] hid: raw HID events driver (C) Jiri Kosina
+[    2.065398] usbcore: registered new interface driver usbhid
+[    2.067156] usbhid: USB HID core driver
+[    2.068454] ashmem: initialized
+[    2.069523] gnss: GNSS driver registered with major 508
+[    2.071302] usbcore: registered new interface driver snd-usb-audio
+[    2.073424] GACT probability NOT on
+[    2.074765] Mirror/redirect action on
+[    2.076095] netem: version 1.3
+[    2.077239] u32 classifier
+[    2.078228]     input device check on
+[    2.079550]     Actions configured
+[    2.100245] xt_time: kernel timezone is -0000
+[    2.101881] ipip: IPv4 and MPLS over IPv4 tunneling driver
+[    2.104019] gre: GRE over IPv4 demultiplexor driver
+[    2.105800] ip_gre: GRE over IPv4 tunneling driver
+[    2.107685] IPv4 over IPsec tunneling driver
+[    2.109298] Initializing XFRM netlink socket
+[    2.110840] IPsec XFRM device driver
+[    2.112174] NET: Registered PF_INET6 protocol family
+[    2.114624] Segment Routing with IPv6
+[    2.115950] In-situ OAM (IOAM) with IPv6
+[    2.117410] mip6: Mobile IPv6
+[    2.118637] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    2.120925] ip6_gre: GRE over IPv6 tunneling driver
+[    2.122789] NET: Registered PF_PACKET protocol family
+[    2.124576] NET: Registered PF_KEY protocol family
+[    2.126340] NET: Registered PF_VSOCK protocol family
+[    2.128216] IPI shorthand broadcast: enabled
+[    2.129962] AVX2 version of gcm_enc/dec engaged.
+[    2.131930] AES CTR mode by8 optimization enabled
+[    2.134969] sched_clock: Marking stable (2116526251, 17107095)->(2268386799, -134753453)
+[    2.137951] registered taskstats version 1
+[    2.139451] Loading compiled-in X.509 certificates
+[    2.141484] Loaded X.509 cert 'Build time autogenerated kernel key: e0c4cfc22db488d42fe3893b072131e52e90a419'
+[    2.146377] page_owner is disabled
+[    2.147611] Key type .fscrypt registered
+[    2.149133] Key type fscrypt-provisioning registered
+[    2.151344] ALSA device list:
+[    2.152589]   No soundcards found.
+[    2.154255] Freeing unused kernel image (initmem) memory: 2948K
+[    2.156326] Write protecting the kernel read-only data: 36864k
+[    2.158529] Freeing unused kernel image (rodata/data gap) memory: 452K
+[    2.160800] Run /init as init process
+[    2.162152]   with arguments:
+[    2.163242]     /init
+[    2.164095]     nokaslr
+[    2.165014]   with environment:
+[    2.166372]     HOME=/
+[    2.167380]     TERM=linux
+[    2.169235] init: init first stage started!
+[    2.170847] init: Loading module /lib/modules/virtio_blk.ko with args ''
+[    2.173266] virtio_blk: module verification failed: signature and/or required key missing - tainting kernel
+[    2.177017] init: Loaded kernel module /lib/modules/virtio_blk.ko
+[    2.179229] init: Loading module /lib/modules/virtio_console.ko with args ''
+[    2.182281] init: Loaded kernel module /lib/modules/virtio_console.ko
+[    2.184813] init: Loading module /lib/modules/virtio_dma_buf.ko with args ''
+[    2.187244] init: Loaded kernel module /lib/modules/virtio_dma_buf.ko
+[    2.189282] init: Loading module /lib/modules/virtio_pci_modern_dev.ko with args ''
+[    2.191802] init: Loaded kernel module /lib/modules/virtio_pci_modern_dev.ko
+[    2.194033] init: Loading module /lib/modules/virtio_pci_legacy_dev.ko with args ''
+[    2.196914] virtio-pci 0000:00:01.0: virtio_pci: leaving for legacy driver
+[    2.199312] virtio_blk virtio0: 1/0/0 default/read/poll queues
+[    2.201533] virtio_blk virtio0: [vda] 6985728 512-byte logical blocks (3.58 GB/3.33 GiB)
+[blk-req] slot=1 type=0 sector=0 len=4096 status=0
+[blk] slot 1 handled 1 request(s), total 1
+[blk-req] slot=1 type=0 sector=8 len=4096 status=0
+[blk] slot 1 handled 1 request(s), total 2
+[blk-req] slot=1 type=0 sector=16 len=4096 status=0
+[blk] slot 1 handled 1 request(s), total 3
+[blk-req] slot=1 type=0 sector=24 len=4096 status=0
+[blk] slot 1 handled 1 request(s), total 4
+[blk-req] slot=1 type=0 sector=32 len=4096 status=0
+[blk] slot 1 handled 1 request(s), total 5
+[blk-req] slot=1 type=0 sector=6985720 len=4096 status=0
+[blk] slot 1 handled 1 request(s), total 6
+[blk-req] slot=1 type=0 sector=6985688 len=4096 status=0
+[blk] slot 1 handled 1 request(s), total 7
+[blk-req] slot=1 type=0 sector=6985696 len=4096 status=0
+[blk] slot 1 handled 1 request(s), total 8
+[blk-req] slot=1 type=0 sector=6985704 len=4096 status=0
+[blk] slot 1 handled 1 request(s), total 9
+[blk-req] slot=1 type=0 sector=6985712 len=4096 status=0
+[blk] slot 1 handled 1 request(s), total 10
+[    2.205271]  vda: vda1 vda2
+[    2.206630] virtio-pci 0000:00:02.0: virtio_pci: leaving for legacy driver
+[    2.209264] virtio_blk virtio1: 1/0/0 default/read/poll queues
+[    2.211594] virtio_blk virtio1: [vdb] 227328 512-byte logical blocks (116 MB/111 MiB)
+[blk-req] slot=2 type=0 sector=0 len=4096 status=0
+[blk] slot 2 handled 1 request(s), total 1
+[blk-req] slot=2 type=0 sector=8 len=4096 status=0
+[blk] slot 2 handled 1 request(s), total 2
+[blk-req] slot=2 type=0 sector=16 len=4096 status=0
+[blk] slot 2 handled 1 request(s), total 3
+[blk-req] slot=2 type=0 sector=24 len=4096 status=0
+[blk] slot 2 handled 1 request(s), total 4
+[blk-req] slot=2 type=0 sector=32 len=4096 status=0
+[blk] slot 2 handled 1 request(s), total 5
+[blk-req] slot=2 type=0 sector=227320 len=4096 status=0
+[blk] slot 2 handled 1 request(s), total 6
+[blk-req] slot=2 type=0 sector=227288 len=4096 status=0
+[blk] slot 2 handled 1 request(s), total 7
+[blk-req] slot=2 type=0 sector=227296 len=4096 status=0
+[blk] slot 2 handled 1 request(s), total 8
+[blk-req] slot=2 type=0 sector=227304 len=4096 status=0
+[blk] slot 2 handled 1 request(s), total 9
+[blk-req] slot=2 type=0 sector=227312 len=4096 status=0
+[blk] slot 2 handled 1 request(s), total 10
+[    2.215348]  vdb: vdb1
+[    2.216476] virtio-pci 0000:00:03.0: virtio_pci: leaving for legacy driver
+[    2.219235] virtio_blk virtio2: 1/0/0 default/read/poll queues
+[    2.221694] virtio_blk virtio2: [vdc] 16777216 512-byte logical blocks (8.59 GB/8.00 GiB)
+[blk-req] slot=3 type=0 sector=0 len=4096 status=0
+[blk] slot 3 handled 1 request(s), total 1
+[    2.225295] virtio-pci 0000:00:06.0: virtio_pci: leaving for legacy driver
+[    2.228051] virtio_blk virtio3: 1/0/0 default/read/poll queues
+[    2.230514] virtio_blk virtio3: [vdd] 36864 512-byte logical blocks (18.9 MB/18.0 MiB)
+[blk-req] slot=6 type=0 sector=0 len=4096 status=0
+[blk] slot 6 handled 1 request(s), total 1
+[blk-req] slot=6 type=0 sector=8 len=4096 status=0
+[blk] slot 6 handled 1 request(s), total 2
+[blk-req] slot=6 type=0 sector=16 len=4096 status=0
+[blk] slot 6 handled 1 request(s), total 3
+[blk-req] slot=6 type=0 sector=24 len=4096 status=0
+[blk] slot 6 handled 1 request(s), total 4
+[blk-req] slot=6 type=0 sector=32 len=4096 status=0
+[blk] slot 6 handled 1 request(s), total 5
+[blk-req] slot=6 type=0 sector=36856 len=4096 status=0
+[blk] slot 6 handled 1 request(s), total 6
+[blk-req] slot=6 type=0 sector=36824 len=4096 status=0
+[blk] slot 6 handled 1 request(s), total 7
+[blk-req] slot=6 type=0 sector=36832 len=4096 status=0
+[blk] slot 6 handled 1 request(s), total 8
+[blk-req] slot=6 type=0 sector=36840 len=4096 status=0
+[blk] slot 6 handled 1 request(s), total 9
+[blk-req] slot=6 type=0 sector=36848 len=4096 status=0
+[blk] slot 6 handled 1 request(s), total 10
+[    2.234611]  vdd: vdd1
+[    2.235749] virtio-pci 0000:00:07.0: virtio_pci: leaving for legacy driver
+[    2.241950] virtio-pci 0000:00:0a.0: virtio_pci: leaving for legacy driver
+[blk-req] slot=6 type=0 sector=2048 len=12288 status=0
+[blk-req] slot=6 type=0 sector=2072 len=4096 status=0
+[blk] slot 6 handled 2 request(s), total 12
+[blk-req] slot=6 type=0 sector=2050 len=1024 status=0
+[blk] slot 6 handled 1 request(s), total 13
+[blk-req] slot=6 type=0 sector=2048 len=4096 status=0
+[blk] slot 6 handled 1 request(s), total 14
+[blk-req] slot=6 type=0 sector=2056 len=4096 status=0
+[blk] slot 6 handled 1 request(s), total 15
+[blk-req] slot=6 type=0 sector=2080 len=4096 status=0
+[blk] slot 6 handled 1 request(s), total 16
+[blk-req] slot=6 type=0 sector=4176 len=4096 status=0
+[blk] slot 6 handled 1 request(s), total 17
+[blk-req] slot=6 type=1 sector=2048 len=4096 status=0
+[blk] slot 6 handled 1 request(s), total 18
+[blk-req] slot=6 type=4 sector=0 len=0 status=0
+[blk] slot 6 handled 1 request(s), total 19
+[    2.254231] EXT4-fs (vdd1): mounted filesystem b08db4c1-cfe5-46f0-b32a-f06729e6a3f2 r/w with ordered data mode. Quota mode: none.
+[blk-req] slot=6 type=0 sector=4128 len=4096 status=0
+[blk] slot 6 handled 1 request(s), total 20
+[blk-req] slot=1 type=0 sector=4104 len=4096 status=0
+[blk] slot 1 handled 1 request(s), total 11
+[blk-req] slot=1 type=0 sector=4120 len=16384 status=0
+[blk] slot 1 handled 1 request(s), total 12
+[blk-req] slot=1 type=0 sector=2048 len=131072 status=0
+[blk] slot 1 handled 1 request(s), total 13
+[blk-req] slot=1 type=0 sector=1956640 len=4096 status=0
+[blk] slot 1 handled 1 request(s), total 14
+[blk-req] slot=1 type=0 sector=1956136 len=4096 status=0
+[blk] slot 1 handled 1 request(s), total 15
+[    4.280089] kvm: exiting hardware virtualization
+[    4.286632] reboot: Restarting system with command 'bootloader'
+[    4.296496] reboot: machine restart
+[io] unknown OUT port=0x71 val=0x0
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
+[kvm] heartbeat: 93151 exits so far
