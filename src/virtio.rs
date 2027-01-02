@@ -228,6 +228,11 @@ impl VirtioBlk {
         if status_desc.len >= 1 {
             mem[status_desc.addr as usize] = status;
         }
+        let total_len: u32 = data_descs.iter().map(|d| d.len).sum();
+        eprintln!(
+            "[blk-req] type={} sector={} len={} status={}",
+            ty, sector, total_len, status
+        );
         written
     }
 }

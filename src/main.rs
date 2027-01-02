@@ -906,7 +906,7 @@ mod kvm {
                             break;
                         }
                         8 => {
-                            eprintln!("[kvm] shutdown exit");
+                            eprintln!("[kvm] VM exit: shutdown (guest reboot/poweroff)");
                             break;
                         }
                         other => {

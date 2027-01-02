@@ -577,3 +577,10 @@ driver_feature 0x0C.
 Log v0.22 reboot bootloader lặng sau load module, không dòng
 lỗi init. Thêm androidboot.init_fatal_panic=true và log số
 request virtio-blk theo slot.
+
+### Log blk chi tiết (v0.24)
+
+Bảng slot-đĩa: slot1 system (vda, vbmeta+super), slot2 vendor
+(vdb), slot3 userdata (vdc), slot6 encryptionkey/metadata
+(vdd). Mỗi request log [blk-req] type/sector/len/status.
+VM shutdown exit log rõ reason.
